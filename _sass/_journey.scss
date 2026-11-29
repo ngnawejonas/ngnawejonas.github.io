@@ -1,0 +1,388 @@
+/* ==========================================================================
+   RESEARCH JOURNEY MAP
+   An interactive SVG world map painted to echo the illustrated poster:
+   blue ocean, green-and-sand land, navy routes and white name tags.
+   The map keeps its own colours in dark mode; the page furniture adapts.
+   ========================================================================== */
+
+$journey-serif: Georgia, "Times New Roman", Times, serif;
+
+.journey,
+.journey-title,
+.journey-sub,
+.journey__hint {
+  --journey-navy: #14147f;
+  --journey-ink: #14147f;
+  --journey-panel: #ffffff;
+  --journey-panel-border: #9ccaf0;
+  --journey-panel-hover: #e8f3fc;
+  --journey-panel-active: #cfe6fa;
+}
+
+html[data-theme="dark"] .journey,
+html[data-theme="dark"] .journey-title,
+html[data-theme="dark"] .journey-sub,
+html[data-theme="dark"] .journey__hint {
+  --journey-ink: #c9d6ff;
+  --journey-navy: #3d52c8;
+  --journey-panel: var(--theme-surface);
+  --journey-panel-border: var(--theme-border);
+  --journey-panel-hover: var(--theme-surface-alt);
+  --journey-panel-active: var(--theme-accent-soft);
+}
+
+.page__content .journey-title,
+.journey-title {
+  margin: 0.2em 0 0;
+  font-family: $journey-serif;
+  font-size: 2.6em;
+  font-weight: bold;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--journey-ink);
+  border: 0;
+
+  @include breakpoint($large) {
+    font-size: 3.4em;
+  }
+}
+
+.journey-sub {
+  margin: 0.5em 0 0;
+  font-family: $journey-serif;
+  font-size: $type-size-6;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--journey-ink);
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1em;
+  margin: 1.25em 0 0.5em;
+}
+
+.journey__map {
+  position: relative;
+  overflow: hidden;
+  background-color: #3a94e0;
+  border: 1px solid #9ccaf0;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(20, 20, 127, 0.12);
+
+  noscript img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.journey__svg {
+  display: none;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.journey.is-ready .journey__svg {
+  display: block;
+}
+
+.journey__ocean {
+  fill: url(#journey-ocean);
+}
+
+.journey__haze {
+  fill: url(#journey-haze);
+  pointer-events: none;
+}
+
+.journey__shelf {
+  fill: none;
+  stroke: #d9f1fc;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey__shelf--wide {
+  stroke-width: 9;
+  stroke-opacity: 0.28;
+}
+
+.journey__land {
+  fill: url(#journey-land);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey__geo {
+  font-family: $journey-serif;
+  text-anchor: middle;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.journey__geo--land {
+  fill: #1c2a6b;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 2px;
+  paint-order: stroke;
+}
+
+.journey__geo--ocean {
+  fill: #1746a8;
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.journey.is-zoomed .journey__geo {
+  opacity: 0;
+}
+
+.journey__route {
+  fill: none;
+  stroke: #14147f;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey__marker {
+  cursor: pointer;
+  outline: none;
+}
+
+.journey__leader {
+  stroke: #14147f;
+  stroke-width: 1;
+}
+
+.journey__anchor {
+  fill: #14147f;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+}
+
+.journey__pill {
+  fill: #ffffff;
+  stroke: #9ccaf0;
+  stroke-width: 0.8;
+  filter: drop-shadow(0 1px 1.5px rgba(20, 20, 127, 0.3));
+}
+
+.journey__label {
+  fill: #14147f;
+  font-family: $journey-serif;
+  font-size: 11.5px;
+  pointer-events: none;
+}
+
+.journey__dot {
+  transition: transform 0.15s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+
+  circle {
+    fill: #14147f;
+    stroke: #ffffff;
+    stroke-width: 1.6;
+  }
+}
+
+.journey__dot-num {
+  fill: #ffffff;
+  font-family: $journey-serif;
+  font-size: 10px;
+  font-weight: bold;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* Small screens: numbered dots only, names appear on zoom, hover or selection. */
+.journey.is-compact {
+  .journey__leader,
+  .journey__anchor {
+    display: none;
+  }
+
+  .journey__pill,
+  .journey__label {
+    opacity: 0;
+  }
+
+  .journey__marker.is-hover,
+  .journey__marker.is-active,
+  .journey__marker:focus-visible {
+    .journey__pill,
+    .journey__label {
+      opacity: 1;
+    }
+  }
+}
+
+.journey__marker.is-hover .journey__dot,
+.journey__marker.is-active .journey__dot,
+.journey__marker:focus-visible .journey__dot {
+  transform: scale(1.25);
+}
+
+.journey__marker.is-active .journey__pill,
+.journey__marker.is-hover .journey__pill,
+.journey__marker:focus-visible .journey__pill {
+  stroke: #14147f;
+  stroke-width: 1.4;
+}
+
+.journey__controls {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  display: none;
+  gap: 0.25em;
+}
+
+.journey.is-ready .journey__controls {
+  display: flex;
+}
+
+.journey__btn {
+  min-width: 2em;
+  height: 2em;
+  padding: 0 0.5em;
+  font-family: $journey-serif;
+  font-size: $type-size-6;
+  font-weight: bold;
+  line-height: 1;
+  color: #14147f;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #9ccaf0;
+  border-radius: $border-radius;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #14147f;
+  }
+}
+
+.journey__legend {
+  position: absolute;
+  left: 0.6em;
+  bottom: 0.5em;
+  display: none;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.15em 0.6em;
+  font-family: $journey-serif;
+  font-size: $type-size-7;
+  color: #14147f;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: $border-radius;
+  pointer-events: none;
+}
+
+.journey.is-ready .journey__legend {
+  display: flex;
+}
+
+.journey__legend-line {
+  width: 2.2em;
+  height: 2px;
+  background-color: #14147f;
+  border-radius: 1px;
+}
+
+/* Places: a strip of sketches under the map, one tile per place. */
+.journey__towns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5em, 1fr));
+  gap: 0.4em 0.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}
+
+.journey__town {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  width: 100%;
+  padding: 0.3em 0.15em;
+  font-family: $journey-serif;
+  font-size: $type-size-7;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--journey-ink);
+  background: none;
+  border: 0;
+  border-radius: $border-radius;
+  cursor: pointer;
+
+  &.is-hover,
+  &:hover,
+  &:focus-visible {
+    background-color: var(--journey-panel-hover);
+  }
+
+  &.is-active {
+    background-color: var(--journey-panel-active);
+  }
+}
+
+.journey__town-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 5.5em;
+  aspect-ratio: 1;
+  background-color: #ffffff;
+  border-radius: 6px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+}
+
+.journey__num {
+  position: absolute;
+  top: -0.2em;
+  left: -0.2em;
+  width: 1.7em;
+  height: 1.7em;
+  font-size: 0.85em;
+  font-weight: bold;
+  line-height: 1.7em;
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--journey-navy);
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+}
+
+.journey__hint {
+  font-size: $type-size-6;
+  color: var(--theme-text-soft);
+}

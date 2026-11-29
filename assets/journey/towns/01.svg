@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Reunification Monument, Yaoundé">
+<rect width="300" height="300" fill="#fff"/>
+<path d="M28 236c-6-60 30-120 92-138 70-20 150 20 160 92 3 18 0 34-4 46z" fill="#d8eefb"/>
+<path d="M40 236c20-40 50-52 78-30 20-30 60-28 78 4 24-18 60-6 72 26z" fill="#9fd08a"/>
+<path d="M20 236h262c-4 12-30 18-131 18S24 248 20 236z" fill="#6fb46a"/>
+<polygon points="90,236 240,236 173,58 157,58" fill="#cdbb9c"/>
+<polygon points="236.3,226.1 98.2,214.2 98.2,204.4 236.3,216.3" fill="#b9a88c"/><polygon points="228.8,206.3 105.6,194.5 105.6,184.7 228.8,196.5" fill="#b9a88c"/><polygon points="221.4,186.6 113.1,174.7 113.1,164.9 221.4,176.7" fill="#b9a88c"/><polygon points="213.9,166.8 120.5,154.9 120.5,145.1 213.9,157.0" fill="#b9a88c"/><polygon points="206.5,147.0 128.0,135.1 128.0,125.3 206.5,137.2" fill="#b9a88c"/><polygon points="199.1,127.2 135.4,115.4 135.4,105.5 199.1,117.4" fill="#b9a88c"/><polygon points="191.6,107.4 142.9,95.6 142.9,85.8 191.6,97.6" fill="#b9a88c"/><polygon points="184.2,87.7 150.3,75.8 150.3,66.0 184.2,77.9" fill="#b9a88c"/><polygon points="176.7,67.9 157.7,56.0 157.7,46.2 176.7,58.1" fill="#b9a88c"/>
+<polygon points="90.0,236.0 235.9,225.1 235.9,212.9 90.0,223.7" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="97.4,216.2 228.5,205.3 228.5,193.1 97.4,204.0" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="104.9,196.4 221.0,185.6 221.0,173.3 104.9,184.2" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="112.3,176.7 213.6,165.8 213.6,153.5 112.3,164.4" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="119.8,156.9 206.1,146.0 206.1,133.7 119.8,144.6" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="127.2,137.1 198.7,126.2 198.7,114.0 127.2,124.8" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="134.7,117.3 191.2,106.5 191.2,94.2 134.7,105.1" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="142.1,97.6 183.8,86.7 183.8,74.4 142.1,85.3" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="149.6,77.8 176.3,66.9 176.3,54.6 149.6,65.5" fill="#efe3c8" stroke="#a8946f" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="162" y="32" width="6" height="28" rx="2" fill="#a8946f"/>
+<circle cx="165" cy="28" r="5" fill="#e9b949"/>
+<g fill="#7b6a55"><rect x="52" y="214" width="26" height="22" rx="2" fill="#cdbb9c" stroke="#a8946f"/>
+<circle cx="65" cy="176" r="6"/><path d="M58 184h14l3 30H55z"/><path d="M70 186l10-22 4 2-9 24z"/>
+<path d="M82 160c-4-6 0-10 2-14 3 4 6 8 2 14z" fill="#e9843a"/></g>
+<rect x="20" y="236" width="262" height="3" fill="#4f9a57"/>
+</svg>

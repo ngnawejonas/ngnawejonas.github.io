@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Eiffel Tower, Paris">
+<rect width="300" height="300" fill="#fff"/>
+<path d="M28 240c-6-60 30-124 92-142 70-20 150 20 160 94 3 18 0 34-4 48z" fill="#d8eefb"/>
+<path d="M36 240c14-30 40-40 60-24 14-22 40-20 52 2 30-26 70-22 92 0 14-8 30-2 36 22z" fill="#9fd08a"/>
+<ellipse cx="150" cy="246" rx="112" ry="13" fill="#6fb46a"/>
+<g fill="#8a6a4a" stroke="#5e4630" stroke-width="2" stroke-linejoin="round">
+  <!-- legs -->
+  <path d="M92 244c22-20 34-44 40-72h12c-4 30-10 52-22 72z"/>
+  <path d="M208 244c-22-20-34-44-40-72h-12c4 30 10 52 22 72z"/>
+  <!-- first platform -->
+  <rect x="120" y="164" width="60" height="10" rx="2"/>
+  <!-- middle -->
+  <path d="M128 164c8-20 12-40 14-62h16c2 22 6 42 14 62z"/>
+  <!-- second platform -->
+  <rect x="136" y="96" width="28" height="8" rx="2"/>
+  <!-- spire -->
+  <path d="M142 96c4-22 6-44 7-64h2c1 20 3 42 7 64z"/>
+</g>
+<path d="M122 244c6-26 50-26 56 0" fill="#d8eefb" stroke="#5e4630" stroke-width="2"/>
+<g stroke="#e3cfae" stroke-width="1.6" fill="none">
+  <path d="M104 232l30-50M196 232l-30-50M112 214l22 20M188 214l-22 20M124 196l12 14M176 196l-12 14"/>
+  <path d="M136 160l22-50M164 160l-22-50M138 138h24M141 120h18"/>
+</g>
+<rect x="148" y="14" width="4" height="20" fill="#5e4630"/>
+</svg>

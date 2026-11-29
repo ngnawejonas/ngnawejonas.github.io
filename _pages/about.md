@@ -9,9 +9,9 @@ redirect_from:
 
 I am an AI researcher working towards safe, efficient and reliable AI systems. My research focuses on understanding model behaviour, assessing model reliability, and developing methods to improve both. My work has been published at NeurIPS, ICLR and AAAI.
 
-I am completing my PhD in Computer Science at [Mila – Quebec AI Institute](https://mila.quebec/en/) and [Université Laval](https://iid.ulaval.ca/en/), advised by [Prof. Christian Gagné](https://chgagne.github.io/english/) and co-advised by [Prof. Frédéric Precioso](https://www.i3s.unice.fr/~precioso/), in close collaboration with [Yann Pequignot](https://www.irif.fr/~pequignot/).
+I am completing my PhD in Computer Science at [Mila – Quebec AI Institute](https://mila.quebec/en/) and [Université Laval](https://iid.ulaval.ca/en/), advised by [Prof. Christian Gagné](https://chgagne.github.io/english/) and co-advised by [Prof. Frédéric Precioso](https://www.i3s.unice.fr/~precioso/), in close collaboration with [Yann Pequignot](https://www.irif.fr/~pequignot/). I am part of Stanford's [Trustworthy AI Research Lab (STAIR)](https://stairlab.stanford.edu/), led by [Prof. Sanmi Koyejo](https://cs.stanford.edu/~sanmi/), where I was a visiting student researcher in 2025–2026.
 
-I am currently a visiting researcher at [Inria](https://www.inria.fr/en), and I work with [Prof. Sanmi Koyejo](https://cs.stanford.edu/~sanmi/) of Stanford's [Trustworthy AI Research Lab (STAIR)](https://stairlab.stanford.edu/), where I was a visiting student researcher in 2025–2026. Previously, I was a Machine Learning Associate at the [Vector Institute](https://vectorinstitute.ai/) and an AI Resident at Google Brain.
+I am currently a visiting researcher at [Inria](https://www.inria.fr/en). Previously, I was a Machine Learning Associate at the [Vector Institute](https://vectorinstitute.ai/) and an AI Resident at Google Brain.
 
 **I am open to Research Scientist and Research Engineer opportunities in industry for 2027.**
 
