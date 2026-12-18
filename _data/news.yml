@@ -11,6 +11,11 @@
 # The home page shows the highlighted entries and the first four entries; /news/ shows all of them.
 
 - date: "Dec 2026"
+  body: >
+    Our work [Mind the Spike](https://openreview.net/forum?id=TPbu1cHiCa), on visual massive activations in large
+    vision–language models, is accepted at ICLR 2027! See the [project page](/mind-the-spike/).
+
+- date: "Dec 2026"
   body: |
     Upcoming — two papers to be presented at NeurIPS 2026:
 
