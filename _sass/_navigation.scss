@@ -176,11 +176,14 @@
   position: relative;
   min-width: 0;
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   background: $background-color;
 
   a {
     display: block;
-    margin: 0 1rem;
+    margin: 0 0.65rem;
     padding: 0.5rem 0;
     color: $masthead-link-color;
     text-decoration: none;
@@ -191,9 +194,11 @@
   }
 
   button {
-    position: absolute;
+    position: relative;
+    order: 1;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
     height: 2.5rem;
-    right: 0;
     padding: 0 0.5rem;
     border: 0;
     outline: none;
@@ -204,15 +209,19 @@
   }
 
   .visible-links {
-    display: table;
+    display: flex;
+    flex: 0 0 auto;
+    width: max-content;
+    align-items: center;
 
     li {
-      display: table-cell;
+      display: block;
+      flex: 0 0 auto;
       vertical-align: middle;
 
       &:first-child {
         font-weight: bold;
-        text-wrap: wrap;
+        white-space: nowrap;
 
         a {
           margin-left: 0;

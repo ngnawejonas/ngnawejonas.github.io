@@ -1,72 +1,54 @@
-/*
-* Greedy Navigation
-*
-* http://codepen.io/lukejacksonn/pen/PwmwWV
-*
-*/
+/* Move navigation links into an overflow menu using their natural widths. */
+(function () {
+  var $nav = $('#site-nav');
+  var $btn = $nav.children('button');
+  var $vlinks = $nav.children('.visible-links');
+  var $hlinks = $nav.children('.hidden-links');
+  if (!$nav.length) return;
 
-var $nav = $('#site-nav');
-var $btn = $('#site-nav button');
-var $vlinks = $('#site-nav .visible-links');
-var $hlinks = $('#site-nav .hidden-links');
+  function closeMenu() {
+    $hlinks.addClass('hidden');
+    $btn.removeClass('close').attr('aria-expanded', 'false');
+  }
 
-var breaks = [];
-
-function updateNav() {
-
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-  // The visible list is overflowing the nav
-  if($vlinks.width() > availableSpace) {
-
-    // Record the width of the list
-    breaks.push($vlinks.width());
-
-    // Move item to the hidden list
-    $vlinks.children('*:not(.masthead__menu-item--lg)').last().prependTo($hlinks);
-
-    // Show the dropdown btn
-    if($btn.hasClass('hidden')) {
+  function updateNav() {
+    // Restore the original order before measuring, including after font loading.
+    $hlinks.children().appendTo($vlinks);
+    $btn.addClass('hidden');
+    var available = $nav[0].getBoundingClientRect().width;
+    if ($vlinks[0].getBoundingClientRect().width > available) {
       $btn.removeClass('hidden');
+      var gap = parseFloat(window.getComputedStyle($nav[0]).columnGap) || 0;
+      available -= $btn[0].getBoundingClientRect().width + gap;
+      while ($vlinks[0].getBoundingClientRect().width > available) {
+        var $last = $vlinks.children(':not(.masthead__menu-item--lg)').last();
+        if (!$last.length) break;
+        $last.prependTo($hlinks);
+      }
     }
-
-  // The visible list is not overflowing
-  } else {
-
-    // There is space for another item in the nav
-    if(availableSpace > breaks[breaks.length-1]) {
-
-      // Move the item to the visible list
-      $hlinks.children().first().appendTo($vlinks);
-      breaks.pop();
-    }
-
-    // Hide the dropdown btn if hidden list is empty
-    if(breaks.length < 1) {
+    var count = $hlinks.children().length;
+    $btn.attr('count', count);
+    if (!count) {
       $btn.addClass('hidden');
-      $hlinks.addClass('hidden');
+      closeMenu();
     }
   }
 
-  // Keep counter updated
-  $btn.attr("count", breaks.length);
-
-  // Recur if the visible list is still overflowing the nav
-  if($vlinks.width() > availableSpace) {
-    updateNav();
-  }
-
-}
-
-// Window listeners
-
-$(window).resize(function() {
+  $btn.on('click', function () {
+    var expanded = $(this).attr('aria-expanded') !== 'true';
+    $hlinks.toggleClass('hidden', !expanded);
+    $(this).toggleClass('close', expanded).attr('aria-expanded', String(expanded));
+  });
+  $(document).on('click', function (event) {
+    if (!$nav[0].contains(event.target)) closeMenu();
+  }).on('keydown', function (event) {
+    if (event.key === 'Escape' && $btn.attr('aria-expanded') === 'true') {
+      closeMenu();
+      $btn.trigger('focus');
+    }
+  });
+  $(window).on('resize', updateNav);
+  if (window.ResizeObserver) new ResizeObserver(updateNav).observe($nav[0]);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNav);
   updateNav();
-});
-
-$btn.on('click', function() {
-  $hlinks.toggleClass('hidden');
-  $(this).toggleClass('close');
-});
-
-updateNav();
+}());
