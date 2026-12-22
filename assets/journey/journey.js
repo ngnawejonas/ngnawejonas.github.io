@@ -210,6 +210,91 @@
     (buttons[key] = buttons[key] || []).push(btn);
   });
 
+  var detailEl = document.getElementById("journey-detail");
+  var neighbors = {};
+  data.routes.forEach(function (r) {
+    (neighbors[r[0]] = neighbors[r[0]] || []).push(r[1]);
+    (neighbors[r[1]] = neighbors[r[1]] || []).push(r[0]);
+  });
+
+  function renderDetail(n) {
+    if (!detailEl) return;
+    if (n == null || !byNumber[n]) {
+      detailEl.hidden = true;
+      detailEl.innerHTML = "";
+      return;
+    }
+    var p = byNumber[n];
+    var connected = (neighbors[n] || [])
+      .map(function (id) { return byNumber[id]; })
+      .filter(Boolean);
+
+    detailEl.innerHTML = "";
+
+    var head = document.createElement("div");
+    head.className = "journey__detail-head";
+
+    var titleWrap = document.createElement("div");
+    titleWrap.className = "journey__detail-title-wrap";
+
+    var badge = document.createElement("span");
+    badge.className = "journey__detail-num";
+    badge.textContent = String(p.n);
+    titleWrap.appendChild(badge);
+
+    var title = document.createElement("strong");
+    title.className = "journey__detail-name";
+    title.textContent = p.name + ", " + p.country;
+    titleWrap.appendChild(title);
+
+    if (p.dates) {
+      var dates = document.createElement("span");
+      dates.className = "journey__detail-dates";
+      dates.textContent = p.dates;
+      titleWrap.appendChild(dates);
+    }
+
+    head.appendChild(titleWrap);
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "journey__detail-close";
+    closeBtn.textContent = "Reset view";
+    closeBtn.addEventListener("click", function () {
+      setActive(null);
+      move(d3.zoomIdentity);
+    });
+    head.appendChild(closeBtn);
+    detailEl.appendChild(head);
+
+    if (p.note) {
+      var note = document.createElement("p");
+      note.className = "journey__detail-note";
+      note.textContent = p.note;
+      detailEl.appendChild(note);
+    }
+
+    if (connected.length) {
+      var links = document.createElement("p");
+      links.className = "journey__detail-links";
+      var label = document.createElement("span");
+      label.textContent = "Connected stops: ";
+      links.appendChild(label);
+      connected.forEach(function (target, idx) {
+        if (idx > 0) links.appendChild(document.createTextNode(" · "));
+        var jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = "journey__detail-jump";
+        jump.textContent = target.name;
+        jump.addEventListener("click", function () { focusPlace(target.n); });
+        links.appendChild(jump);
+      });
+      detailEl.appendChild(links);
+    }
+
+    detailEl.hidden = false;
+  }
+
   function setActive(n) {
     markers.classed("is-active", function (p) { return p.n === n; });
     Object.keys(buttons).forEach(function (key) {
@@ -220,7 +305,15 @@
         else btn.removeAttribute("aria-current");
       });
     });
-    if (n != null) markers.filter(function (p) { return p.n === n; }).raise();
+    if (n != null) {
+      markers.filter(function (p) { return p.n === n; }).raise();
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "#" + n);
+      }
+    } else if (window.location.hash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    renderDetail(n);
   }
 
   function setHover(n, on) {

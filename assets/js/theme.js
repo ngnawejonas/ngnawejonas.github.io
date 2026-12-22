@@ -110,12 +110,87 @@
     applyTheme(event.matches ? "dark" : "light");
   }
 
+  function bindInteractiveControls() {
+    var followBtn = document.querySelector(".author__urls-wrapper > button");
+    if (followBtn && !followBtn.dataset.ariaBound) {
+      followBtn.dataset.ariaBound = "true";
+      followBtn.addEventListener("click", function() {
+        var expanded = followBtn.getAttribute("aria-expanded") === "true";
+        followBtn.setAttribute("aria-expanded", String(!expanded));
+      });
+    }
+
+    var filterBar = document.querySelector("[data-pub-filters]");
+    if (filterBar && !filterBar.dataset.bound) {
+      filterBar.dataset.bound = "true";
+      var filterButtons = filterBar.querySelectorAll("[data-pub-filter]");
+      var pubItems = document.querySelectorAll("[data-pub-item]");
+      var pubGroups = document.querySelectorAll("[data-pub-group]");
+
+      filterButtons.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var mode = btn.getAttribute("data-pub-filter");
+          filterButtons.forEach(function(other) {
+            var active = other === btn;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-pressed", String(active));
+          });
+
+          pubItems.forEach(function(item) {
+            var show = mode === "all" ||
+              (mode === "first-author" ? item.getAttribute("data-first-author") === "true" : item.getAttribute("data-category") === mode);
+            item.hidden = !show;
+          });
+
+          pubGroups.forEach(function(group) {
+            var hasVisible = Boolean(group.querySelector("[data-pub-item]:not([hidden])"));
+            group.hidden = !hasVisible;
+          });
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-copy-btn]").forEach(function(btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "true";
+      btn.addEventListener("click", function() {
+        var wrap = btn.closest(".pub__bibtex-wrap");
+        var source = wrap && wrap.querySelector("[data-copy-source]");
+        if (!source) return;
+        var text = source.textContent.trim();
+        var done = function() {
+          var original = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function() { btn.textContent = original; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function() {});
+        } else {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "absolute";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand("copy"); done(); } catch (e) {}
+          document.body.removeChild(area);
+        }
+      });
+    });
+  }
+
+  function initPage() {
+    bindToggle();
+    bindInteractiveControls();
+  }
+
   applyTheme(getPreferredTheme());
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bindToggle, { once: true });
+    document.addEventListener("DOMContentLoaded", initPage, { once: true });
   } else {
-    bindToggle();
+    initPage();
   }
 
   if (mediaQuery) {

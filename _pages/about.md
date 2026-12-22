@@ -30,13 +30,19 @@ Research
 
 <p class="home__more"><a href="/publications/">All publications →</a></p>
 
-Highlights
+Recent News
 ======
-{% include news.html highlight=true %}
+{% include news.html limit=4 %}
+
+<p class="home__more"><a href="/news/">All news →</a></p>
 
 Research & Industry Experience
 ======
 {% include experience.html %}
+
+Highlights
+======
+{% include news.html highlight=true %}
 
 Projects & Initiatives
 ======
@@ -45,9 +51,3 @@ Projects & Initiatives
 <p class="home__more"><a href="/projects/">All projects →</a></p>
 
 🌍 *[Research beyond borders](/journey/) — people, places, and ideas.*
-
-Recent News
-======
-{% include news.html limit=4 %}
-
-<p class="home__more"><a href="/news/">All news →</a></p>

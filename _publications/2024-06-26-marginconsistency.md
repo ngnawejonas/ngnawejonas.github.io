@@ -17,6 +17,13 @@ codeurl: 'https://github.com/ngnawejonas/margin-consistency'
 videourl: 'https://youtu.be/bZ-m1lOOS70'
 paperurl: 'https://proceedings.neurips.cc/paper_files/paper/2024/hash/29753d93c5fc11167567e5df800308ae-Abstract-Conference.html'
 citation: 'Ngnawé, J., Sahoo, S., Pequignot, Y., Precioso, F., & Gagné, C. (2024). Detecting Brittle Decisions for Free: Leveraging Margin Consistency in Deep Robust Classifiers. The Thirty-eighth Annual Conference on Neural Information Processing Systems.'
+bibtex: |
+  @inproceedings{ngnawe2024marginconsistency,
+    title     = {Detecting Brittle Decisions for Free: Leveraging Margin Consistency in Deep Robust Classifiers},
+    author    = {Ngnaw{\'e}, Jonas and Sahoo, Sabyasachi and Pequignot, Yann and Precioso, Fr{\'e}d{\'e}ric and Gagn{\'e}, Christian},
+    booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+    year      = {2024}
+  }
 ---
 
 <figure>

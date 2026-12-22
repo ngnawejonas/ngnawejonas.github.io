@@ -15,6 +15,13 @@ venue: 'ICLR 2027'
 paperurl: 'https://openreview.net/forum?id=TPbu1cHiCa'
 projecturl: 'https://ngnawejonas.github.io/mind-the-spike/'
 citation: 'Ngnawé, J., Pequignot, Y., Sahoo, S., Gagné, C., Precioso, F., & Koyejo, S. (2027). Mind the Spike: Mechanisms and Brittleness of Visual Massive Activations in Large Vision–Language Models. The Fifteenth International Conference on Learning Representations (ICLR 2027).'
+bibtex: |
+  @inproceedings{ngnawe2027mindthespike,
+    title     = {Mind the Spike: Mechanisms and Brittleness of Visual Massive Activations in Large Vision--Language Models},
+    author    = {Ngnaw{\'e}, Jonas and Pequignot, Yann and Sahoo, Sabyasachi and Gagn{\'e}, Christian and Precioso, Fr{\'e}d{\'e}ric and Koyejo, Sanmi},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year      = {2027}
+  }
 ---
 
 Across 25 large vision–language models, we investigate unusually large activations in visual tokens. We identify a trigger direction and a rule for locating tokens likely to spike, and show that common corruptions and small adversarial perturbations can create, relocate, or remove these spikes. A preventive intervention suppresses spikes by removing the trigger component before they form, while leaving other image tokens nearly unchanged.

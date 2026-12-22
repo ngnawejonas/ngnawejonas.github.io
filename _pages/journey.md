@@ -14,6 +14,9 @@ People · Places · Ideas · Connections · Discoveries
 <div class="journey" id="journey" data-world="/assets/journey/countries-110m.json" data-world-detail="/assets/journey/countries-50m.json">
   <div class="journey__map">
     <svg id="journey-svg" class="journey__svg" role="img" aria-label="World map of the places on my research journey. The same places are listed below the map."></svg>
+    <noscript>
+      <p class="journey__noscript">Enable JavaScript to explore the interactive world map. All 25 stops on this research journey are listed below.</p>
+    </noscript>
     <div class="journey__controls">
       <button type="button" class="journey__btn" data-journey-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
       <button type="button" class="journey__btn" data-journey-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
@@ -21,6 +24,8 @@ People · Places · Ideas · Connections · Discoveries
     </div>
     <div class="journey__legend" aria-hidden="true"><span class="journey__legend-line"></span>Travel route</div>
   </div>
+
+  <div class="journey__detail" id="journey-detail" aria-live="polite" hidden></div>
 
   {% comment %} One tile per place. A sketch named after the place number (01.png … or .svg) in assets/journey/towns/ fills the tile. {% endcomment %}
   {% assign towns = site.static_files | where_exp: "f", "f.path contains '/assets/journey/towns/'" %}

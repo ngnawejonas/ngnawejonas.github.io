@@ -1,37 +1,39 @@
 # Places and routes for the interactive map on /journey/.
 #
-#   places — n is the number shown on the marker; lon/lat in decimal degrees
+#   places — n is the number shown on the marker; lon/lat in decimal degrees;
+#            optional dates and note appear in the detail bar when selected
 #   routes — pairs of place numbers joined by a line
 
 places:
-  - { n: 1,  name: "Yaoundé",          country: "Cameroon",       lon: 11.5021,   lat: 3.8480 }
-  - { n: 2,  name: "Kigali",           country: "Rwanda",         lon: 30.0619,   lat: -1.9441 }
-  - { n: 3,  name: "London",           country: "United Kingdom", lon: -0.1276,   lat: 51.5072 }
+  - { n: 1,  name: "Yaoundé",          country: "Cameroon",       lon: 11.5021,   lat: 3.8480,  dates: "2011 – 2016", note: "Engineering Degree in Computer Engineering at École Nationale Supérieure Polytechnique de Yaoundé; co-founder of Kmer-AI and co-organizer of MLPC." }
+  - { n: 2,  name: "Kigali",           country: "Rwanda",         lon: 30.0619,   lat: -1.9441, dates: "2018 – 2019", note: "MSc in Machine Learning at AIMS African Master's of Machine Intelligence (AMMI); co-organizer of the first Deep Learning IndabaX Rwanda." }
+  - { n: 3,  name: "London",           country: "United Kingdom", lon: -0.1276,   lat: 51.5072, dates: "2019",        note: "Machine Learning Summer School (MLSS 2019)." }
   - { n: 4,  name: "Nairobi",          country: "Kenya",          lon: 36.8219,   lat: -1.2921 }
-  - { n: 5,  name: "Accra",            country: "Ghana",          lon: -0.1870,   lat: 5.6037 }
+  - { n: 5,  name: "Accra",            country: "Ghana",          lon: -0.1870,   lat: 5.6037,  dates: "2019 – 2021", note: "Google AI Resident at Google Brain — frequency-domain robustness (Robustmix), pruning and mixed-precision quantization." }
   - { n: 6,  name: "Abidjan",          country: "Côte d’Ivoire",  lon: -4.0083,   lat: 5.3600 }
   - { n: 7,  name: "Mountain View",    country: "USA",            lon: -122.0838, lat: 37.3861 }
-  - { n: 8,  name: "Québec City",      country: "Canada",         lon: -71.2080,  lat: 46.8139 }
-  - { n: 9,  name: "Montréal",         country: "Canada",         lon: -73.5673,  lat: 45.5017 }
-  - { n: 10, name: "Vancouver",        country: "Canada",         lon: -123.1207, lat: 49.2827 }
-  - { n: 11, name: "Edmonton",         country: "Canada",         lon: -113.4938, lat: 53.5461 }
-  - { n: 12, name: "Philadelphia",     country: "USA",            lon: -75.1652,  lat: 39.9526 }
-  - { n: 13, name: "Palo Alto",        country: "USA",            lon: -122.1430, lat: 37.4419 }
+  - { n: 8,  name: "Québec City",      country: "Canada",         lon: -71.2080,  lat: 46.8139, dates: "2021 – 2027", note: "PhD in Computer Science at Université Laval (IID) and Mila – Quebec AI Institute, part of the DEEL project." }
+  - { n: 9,  name: "Montréal",         country: "Canada",         lon: -73.5673,  lat: 45.5017, dates: "2021 – 2027", note: "Mila – Quebec AI Institute research community and Montreal AI Symposium." }
+  - { n: 10, name: "Vancouver",        country: "Canada",         lon: -123.1207, lat: 49.2827, dates: "Dec 2024",    note: "NeurIPS 2024 — Margin Consistency paper, Black in AI Workshop panelist, and Neptune.ai Paper Communication Challenge winner." }
+  - { n: 11, name: "Edmonton",         country: "Canada",         lon: -113.4938, lat: 53.5461, dates: "2025",        note: "Deep Learning & Reinforcement Learning Summer School (DLRL 2025)." }
+  - { n: 12, name: "Philadelphia",     country: "USA",            lon: -75.1652,  lat: 39.9526, dates: "2025",        note: "AAAI 2025 — Layerwise Early Stopping (LEAST) for test-time adaptation." }
+  - { n: 13, name: "Palo Alto",        country: "USA",            lon: -122.1430, lat: 37.4419, dates: "2025 – 2026", note: "Visiting Student Researcher at Stanford University (SAIL · STAIR Lab) with Prof. Sanmi Koyejo." }
   - { n: 14, name: "San Francisco",    country: "USA",            lon: -122.4194, lat: 37.7749 }
   - { n: 15, name: "Berkeley",         country: "USA",            lon: -122.2727, lat: 37.8715 }
-  - { n: 16, name: "Nice",             country: "France",         lon: 7.2620,    lat: 43.7102 }
-  - { n: 17, name: "Sophia Antipolis", country: "France",         lon: 7.0550,    lat: 43.6160 }
-  - { n: 18, name: "Limbe",            country: "Cameroon",       lon: 9.2149,    lat: 4.0242 }
+  - { n: 16, name: "Nice",             country: "France",         lon: 7.2620,    lat: 43.7102, dates: "Nov 2026 – present", note: "Visiting Researcher at Inria / Université Côte d'Azur, working on reliable and efficient large vision–language models." }
+  - { n: 17, name: "Sophia Antipolis", country: "France",         lon: 7.0550,    lat: 43.6160, dates: "Nov 2026 – present", note: "Inria / I3S Maasai team collaboration with Prof. Frédéric Precioso." }
+  - { n: 18, name: "Limbe",            country: "Cameroon",       lon: 9.2149,    lat: 4.0242,  dates: "2016 – 2018", note: "MSc in Mathematical Sciences and Teaching Assistant at AIMS Cameroon; Computer Engineer at GroupOne." }
   - { n: 19, name: "Zurich",           country: "Switzerland",    lon: 8.5417,    lat: 47.3769 }
-  - { n: 20, name: "Toronto",          country: "Canada",         lon: -79.3832,  lat: 43.6532 }
+  - { n: 20, name: "Toronto",          country: "Canada",         lon: -79.3832,  lat: 43.6532, dates: "May – Aug 2026", note: "Machine Learning Associate at the Vector Institute, optimizing vLLM inference serving." }
   - { n: 21, name: "Toulouse",         country: "France",         lon: 1.4442,    lat: 43.6047 }
-  - { n: 22, name: "Rio de Janeiro",   country: "Brazil",         lon: -43.1729,  lat: -22.9068 }
-  - { n: 23, name: "Paris",            country: "France",         lon: 2.3522,    lat: 48.8566 }
-  - { n: 24, name: "Sydney",           country: "Australia",      lon: 151.2093,  lat: -33.8688 }
-  - { n: 25, name: "Douala",           country: "Cameroon",       lon: 9.7679,    lat: 4.0511 }
+  - { n: 22, name: "Rio de Janeiro",   country: "Brazil",         lon: -43.1729,  lat: -22.9068, dates: "2026",       note: "ICLR 2026 — Robust Fine-Tuning from Non-Robust Pretrained Models with Epsilon-Scheduling." }
+  - { n: 23, name: "Paris",            country: "France",         lon: 2.3522,    lat: 48.8566, dates: "Dec 2026",    note: "NeurIPS 2026 Workshop (Palais des congrès) — Margin-based Progress Measures for Grokking." }
+  - { n: 24, name: "Sydney",           country: "Australia",      lon: 151.2093,  lat: -33.8688, dates: "Dec 2026",   note: "NeurIPS 2026 (Evaluations & Datasets Track) — RobustGenBench." }
+  - { n: 25, name: "Douala",           country: "Cameroon",       lon: 9.7679,    lat: 4.0511,  dates: "2016",        note: "Software Developer Intern at Bolloré Africa Logistics — access-rights automation and anomaly detection." }
 
 routes:
-  - [1, 18]
+  - [1, 25]
+  - [25, 18]
   - [18, 6]
   - [6, 5]
   - [5, 1]
@@ -55,3 +57,4 @@ routes:
   - [9, 12]
   - [12, 22]
   - [23, 1]
+  - [23, 24]

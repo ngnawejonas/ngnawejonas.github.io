@@ -11,6 +11,16 @@ date: 2025-02-23
 venue: 'AAAI 2025'
 paperurl: 'https://arxiv.org/abs/2404.03784v2'
 citation: 'Sahoo, S., ElAraby, M., Ngnawé, J., Pequignot, Y. B., Precioso, F., & Gagné, C. (2025, April). A layer selection approach to test time adaptation. In Proceedings of the AAAI Conference on Artificial Intelligence (Vol. 39, No. 19, pp. 20237-20245).'
+bibtex: |
+  @inproceedings{sahoo2025layerselection,
+    title     = {A Layer Selection Approach to Test Time Adaptation},
+    author    = {Sahoo, Sabyasachi and ElAraby, M. and Ngnaw{\'e}, Jonas and Pequignot, Yann B. and Precioso, Fr{\'e}d{\'e}ric and Gagn{\'e}, Christian},
+    booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+    volume    = {39},
+    number    = {19},
+    pages     = {20237--20245},
+    year      = {2025}
+  }
 ---
 
 <figure>

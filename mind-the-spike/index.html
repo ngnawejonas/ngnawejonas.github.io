@@ -5,10 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mind the Spike</title>
   <meta name="description" content="Mechanisms and brittleness of visual massive activations in large vision-language models, across 25 LVLMs.">
+  <link rel="canonical" href="https://ngnawejonas.github.io/mind-the-spike/">
+  <link rel="icon" type="image/svg+xml" href="/images/nj-monogram.svg?v=njv1">
+  <link rel="icon" type="image/png" href="/images/nj-favicon-32x32.png?v=njv1" sizes="32x32">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/nj-apple-touch-icon-180x180.png?v=njv1">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ngnawejonas.github.io/mind-the-spike/">
   <meta property="og:title" content="Mind the Spike: Mechanisms and Brittleness of Visual Massive Activations in LVLMs">
   <meta property="og:description" content="Ten of 25 LVLMs form visual spikes at an inherited switch. A 1/255 image perturbation creates or removes them, and removing the trigger component prevents them.">
-  <meta property="og:image" content="static/images/fig_one_top.png">
+  <meta property="og:image" content="https://ngnawejonas.github.io/mind-the-spike/static/images/fig_one_top.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ngnawejonas.github.io/mind-the-spike/static/images/fig_one_top.png">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem("theme-preference") || localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          root.setAttribute("data-theme", saved);
+          root.style.colorScheme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -149,13 +168,22 @@
     }
 
     footer { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 36px 0 48px; }
+    .home-link {
+      position: fixed; top: 14px; left: 14px; z-index: 20;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--bg); color: var(--text); font-size: 0.88rem; font-weight: 500;
+      text-decoration: none;
+    }
+    .home-link:hover { text-decoration: none; border-color: var(--link); color: var(--link); }
     .theme-toggle {
-      position: fixed; top: 14px; right: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+      position: fixed; top: 14px; right: 14px; z-index: 20; border: 1px solid var(--line); background: var(--bg); color: var(--text);
       border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 1rem;
     }
   </style>
 </head>
 <body>
+<a class="home-link" href="/">&larr; Jonas Ngnaw&eacute;</a>
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">&#9680;</button>
 
 <header class="hero">
@@ -188,8 +216,8 @@
       <a class="btn" href="https://arxiv.org/abs/2609.32808" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm3 4v8h2v-3l3 3h2.5l-4-4 4-4H12l-3 3V8H7z"/></svg>arXiv
       </a>
-      <a class="btn soon" href="#" aria-disabled="true">
-        <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code
+      <a class="btn soon" href="#" aria-disabled="true" tabindex="-1">
+        <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code (soon)
       </a>
       <a class="btn" href="https://notebook.google.com/notebook/6eb91f0b-7f11-4c50-9fa7-a426ae2c0dd6/artifact/4ba1c48e-54be-441d-a487-56b4b9b101f8" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M3 5h13v14H3V5zm14 4.5 4-2.5v10l-4-2.5v-5z"/></svg>Video by NotebookLM
@@ -401,13 +429,14 @@
 <script>
   (function () {
     var root = document.documentElement;
-    try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+    var storageKey = "theme-preference";
     document.getElementById("themeToggle").addEventListener("click", function () {
       var dark = root.getAttribute("data-theme") === "dark" ||
         (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
       var next = dark ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
+      root.style.colorScheme = next;
+      try { localStorage.setItem(storageKey, next); } catch (e) {}
     });
     document.getElementById("copyBib").addEventListener("click", function () {
       var btn = this;

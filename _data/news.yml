@@ -12,14 +12,15 @@
 
 - date: "Dec 2026"
   body: >
-    Our work [Mind the Spike](https://openreview.net/forum?id=TPbu1cHiCa), on visual massive activations in large
-    vision–language models, is accepted at ICLR 2027! See the [project page](/mind-the-spike/).
+    Our work [Mind the Spike](/publication/2026-09-26-mind-the-spike), on visual massive activations in large
+    vision–language models, is accepted at ICLR 2027! See the [OpenReview paper](https://openreview.net/forum?id=TPbu1cHiCa)
+    and [project page](/mind-the-spike/).
 
 - date: "Dec 2026"
   body: |
-    Upcoming — two papers to be presented at NeurIPS 2026:
+    Presented two papers at NeurIPS 2026:
 
-    - [RobustGenBench](/publication/2026-robustgenbench), accepted to the Evaluations and Datasets Track
+    - [RobustGenBench](/publication/2026-robustgenbench), Evaluations and Datasets Track
     - [Margin-based Progress Measures for Grokking](/publication/2026-12-13-margin-grokking-workshop), at the
       [Neural Network Artifacts as a New Data Modality](https://neurips.cc/virtual/2026/workshop/137631) workshop
 

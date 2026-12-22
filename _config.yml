@@ -120,7 +120,7 @@ staticman:
       options:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
-  hide                   : false     # change to true to hide the RSS feed in the footer
+  hide                   : true      # change to true to hide the RSS feed in the footer
   path                   : # blank (default) uses feed.xml
 
 
@@ -133,18 +133,14 @@ yandex_site_verification :
 
 # Social Sharing
 twitter:
-  username               : &twitter
+  username               : jngnawe
 facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
-# For specifying social profiles
-# - https://developers.google.com/structured-data/customize/social-profiles
-social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+og_image                 : profile.jpg # Open Graph/Twitter default site image
+# Person JSON-LD is authored in _includes/head/custom.html to avoid duplicate schema blocks.
+social                   : false
 
 
 # Analytics
@@ -161,6 +157,10 @@ include:
   - files
 exclude:
   - old_site
+  - output
+  - files/.DS_Store
+  - images/profile.png
+  - images/profilex.png
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

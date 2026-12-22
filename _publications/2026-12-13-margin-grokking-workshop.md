@@ -9,6 +9,13 @@ date: 2026-12-13
 venue: 'NeurIPS 2026 Workshop — Neural Network Artifacts as a New Data Modality'
 paperurl: 'https://openreview.net/forum?id=qvFYyLjhPZ'
 citation: 'Ngnawé, J., & Tikeng Notsawo, P. J. (2026). Margin-based Progress Measures for Grokking. NeurIPS 2026 Workshop on Neural Network Artifacts as a New Data Modality.'
+bibtex: |
+  @inproceedings{ngnawe2026margingrokking,
+    title     = {Margin-based Progress Measures for Grokking},
+    author    = {Ngnaw{\'e}, Jonas and Tikeng Notsawo, P. J.},
+    booktitle = {NeurIPS 2026 Workshop on Neural Network Artifacts as a New Data Modality},
+    year      = {2026}
+  }
 ---
 
 Grokking is the phenomenon of delayed generalization, where a network fits its training data long before it generalizes to held-out data. We study how instance margins evolve through this transition, using the logit margin in output space — which requires no labels — and the distance to the decision boundary in input or embedding space. Across modular-arithmetic tasks (MLPs, LSTMs) and a synthetic shape-classification task (ResNet-18), the mean test logit margin stays low during memorization and rises as generalization arrives; memorization separates the train and test margin distributions, and that gap shrinks as the model groks.

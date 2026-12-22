@@ -115,6 +115,47 @@
   }
 }
 
+.pub__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin: 1em 0 1.25em;
+}
+
+.pub__filter {
+  padding: 0.35em 0.85em;
+  font-family: $sans-serif-narrow;
+  font-size: $type-size-6;
+  font-weight: 700;
+  color: var(--theme-text-muted);
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--theme-text);
+    border-color: var(--theme-accent);
+  }
+
+  &.is-active {
+    color: #ffffff;
+    background: var(--theme-accent);
+    border-color: var(--theme-accent);
+  }
+}
+
+html[data-theme="dark"] .pub__filter.is-active {
+  color: #08111d;
+}
+
+.pub__group[hidden],
+.pub[hidden] {
+  display: none;
+}
+
 .pub__cite {
   margin-top: 0.5em;
   font-size: $type-size-6;
@@ -124,12 +165,64 @@
     color: var(--theme-text-soft);
   }
 
-  p {
+  .pub__cite-text {
     margin: 0.5em 0 0;
     padding: 0.75em;
     color: var(--theme-text-muted);
     background-color: var(--theme-surface-alt);
     border-radius: $border-radius;
     word-wrap: break-word;
+  }
+}
+
+.pub__bibtex-wrap {
+  position: relative;
+  margin-top: 0.5em;
+
+  &--page {
+    margin-top: 1em;
+    font-size: $type-size-6;
+  }
+}
+
+.pub__bibtex {
+  margin: 0;
+  padding: 0.75em 5.5em 0.75em 0.85em;
+  overflow-x: auto;
+  font-family: $monospace;
+  font-size: 0.92em;
+  line-height: 1.45;
+  color: var(--theme-text);
+  background-color: var(--theme-surface-alt);
+  border: 1px solid var(--theme-border);
+  border-radius: $border-radius;
+
+  code {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+}
+
+.pub__copy {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  padding: 0.25em 0.65em;
+  font-family: $sans-serif;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: $border-radius;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--theme-accent);
+    color: var(--theme-link-hover);
   }
 }

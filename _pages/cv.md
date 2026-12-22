@@ -51,14 +51,20 @@ Teaching
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
 
+Research Funding
+======
+* **NSF ACCESS Computing Allocation (Co-PI)** — US$37,000 in computational resources (2026 – 2027)
+
 Skills
 ======
 * **ML frameworks:** PyTorch, TensorFlow, Scikit-Learn
-* **MLOps and tooling:** Git/GitHub, Weights & Biases, Docker, Slurm, GCP, AWS, vLLM, AIPerf
+* **ML systems & infrastructure:** vLLM, Docker, Slurm, GCP, AWS, Nebius
+* **Experimentation & development:** Weights & Biases, AIPerf, Git/GitHub
 
 Service
 ======
-* **Reviewer:** NeurIPS, ICLR, AAAI; IEEE Transactions on Image Processing; Algorithmic Fairness workshops @ NeurIPS (2021 – 2024); Montreal AI Symposium (2022, 2024); Black in AI Workshop (2022 – 2024); Deep Learning Indaba (2023)
+* **Organizing team:** Deep Learning Indaba 10th Anniversary (2027) — Publication team
+* **Reviewer:** NeurIPS, ICLR, AAAI; IEEE Transactions on Image Processing; Algorithmic Fairness workshops @ NeurIPS (2021 – 2024); Montreal AI Symposium (2022, 2024); Black in AI Workshop (2022 – 2024); Deep Learning Indaba / Pan-African ML Conference (2023)
 * **Organizing committee:** [Interpolate workshop @ NeurIPS 2022](https://sites.google.com/view/interpolation-workshop) — First Workshop on Interpolation Regularizers and Beyond
 * **Co-founder (since 2020):** [Kmer-AI](https://kmer-ai.org/), an association promoting AI and machine learning in Cameroon; host of [KmerAI Talks](https://kmer-ai.org/kmeraitalks.html)
 * **Co-organizer:** Machine Learning Projects Competition (MLPC), Polytechnique Yaoundé (2020 – 2022); two-week introductory machine learning course, Polytechnique Yaoundé (Sep 2019); first Deep Learning IndabaX Rwanda, Kigali (Apr 2019)

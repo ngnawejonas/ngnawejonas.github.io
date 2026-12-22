@@ -15,6 +15,13 @@ venue: 'ICLR 2026'
 paperurl: 'https://arxiv.org/abs/2509.23325'
 codeurl: 'https://github.com/ngnawejonas/EpsilonScheduling'
 citation: 'Ngnawé, J., Heuillet, M., Sahoo, S., Pequignot, Y., Ahmad, O., Durand, A., Precioso, F., & Gagné, C. (2026). Robust Fine-Tuning from Non-Robust Pretrained Models: Mitigating Suboptimal Transfer With Epsilon-Scheduling. The Fourteenth International Conference on Learning Representations (ICLR 2026).'
+bibtex: |
+  @inproceedings{ngnawe2026epsilonscheduling,
+    title     = {Robust Fine-Tuning from Non-Robust Pretrained Models: Mitigating Suboptimal Transfer With Epsilon-Scheduling},
+    author    = {Ngnaw{\'e}, Jonas and Heuillet, M. and Sahoo, Sabyasachi and Pequignot, Yann and Ahmad, O. and Durand, A. and Precioso, Fr{\'e}d{\'e}ric and Gagn{\'e}, Christian},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year      = {2026}
+  }
 ---
 
 An earlier version of this work appeared at the [NeurIPS 2025 Reliable ML Workshop](https://reliablemlworkshop.github.io/) under the title "Robust Fine-Tuning from Non-Robust Pretrained Models: Mitigating Suboptimal Transfer With Adversarial Scheduling".

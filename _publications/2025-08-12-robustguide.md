@@ -11,6 +11,13 @@ date: 2025-08-12
 venue: 'NeurIPS 2025 Reliable ML Workshop'
 paperurl: 'https://arxiv.org/abs/2508.14079'
 citation: 'Heuillet, M., Bhagwatkar, R., Ngnawé, J., Pequignot, Y., Larouche, A., Gagné, C., Rish, I., Ahmad, O., & Durand, A. (2025). A Guide to Robust Generalization: The Impact of Architecture, Pre-training, and Optimization Strategy. arXiv preprint arXiv:2508.14079.'
+bibtex: |
+  @article{heuillet2025robustguide,
+    title   = {A Guide to Robust Generalization: The Impact of Architecture, Pre-training, and Optimization Strategy},
+    author  = {Heuillet, M. and Bhagwatkar, R. and Ngnaw{\'e}, Jonas and Pequignot, Yann and Larouche, A. and Gagn{\'e}, Christian and Rish, I. and Ahmad, O. and Durand, A.},
+    journal = {arXiv preprint arXiv:2508.14079},
+    year    = {2025}
+  }
 ---
 
 <figure>

@@ -11,6 +11,13 @@ date: 2022-10-20
 venue: 'NeurIPS 2022 Workshop on Distribution Shifts'
 paperurl: 'https://arxiv.org/abs/2304.02847'
 citation: 'Ngnawé, J., Njifon, M. A., Heek, J., & Dauphin, Y. (2022). Robustmix: Improving Robustness by Regularizing the Frequency Bias of Deep Nets. NeurIPS 2022 Workshop on Distribution Shifts: Connecting Methods and Applications. https://openreview.net/forum?id=Na64z0YpOx'
+bibtex: |
+  @inproceedings{ngnawe2022robustmix,
+    title     = {Robustmix: Improving Robustness by Regularizing the Frequency Bias of Deep Nets},
+    author    = {Ngnaw{\'e}, Jonas and Njifon, M. A. and Heek, J. and Dauphin, Yann},
+    booktitle = {NeurIPS 2022 Workshop on Distribution Shifts},
+    year      = {2022}
+  }
 ---
 
 <figure>

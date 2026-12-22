@@ -386,3 +386,113 @@ html[data-theme="dark"] .journey__hint {
   font-size: $type-size-6;
   color: var(--theme-text-soft);
 }
+
+.journey__noscript {
+  margin: 0;
+  padding: 2em 1.25em;
+  text-align: center;
+  color: #ffffff;
+  font-family: $journey-serif;
+}
+
+.journey__detail {
+  padding: 0.85em 1.1em;
+  background-color: var(--journey-panel);
+  border: 1px solid var(--journey-panel-border);
+  border-radius: 8px;
+  color: var(--theme-text);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.journey__detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+.journey__detail-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.journey__detail-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75em;
+  height: 1.75em;
+  font-family: $journey-serif;
+  font-size: $type-size-6;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--journey-navy);
+  border-radius: 50%;
+}
+
+.journey__detail-name {
+  font-family: $journey-serif;
+  font-size: $type-size-5;
+  color: var(--journey-ink);
+}
+
+.journey__detail-dates {
+  padding: 0.1em 0.55em;
+  font-family: $sans-serif-narrow;
+  font-size: $type-size-7;
+  font-weight: 700;
+  color: var(--theme-text-muted);
+  background-color: var(--theme-surface-alt);
+  border-radius: 999px;
+}
+
+.journey__detail-close {
+  padding: 0.25em 0.7em;
+  font-family: $sans-serif;
+  font-size: $type-size-7;
+  font-weight: 600;
+  color: var(--journey-ink);
+  background: transparent;
+  border: 1px solid var(--journey-panel-border);
+  border-radius: $border-radius;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--journey-panel-hover);
+  }
+}
+
+.journey__detail-note {
+  margin: 0.55em 0 0;
+  font-size: $type-size-6;
+  line-height: 1.5;
+  color: var(--theme-text);
+}
+
+.journey__detail-links {
+  margin: 0.5em 0 0;
+  font-size: $type-size-7;
+  color: var(--theme-text-soft);
+}
+
+.journey__detail-jump {
+  padding: 0;
+  font: inherit;
+  color: var(--theme-link);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--theme-link-hover);
+  }
+}

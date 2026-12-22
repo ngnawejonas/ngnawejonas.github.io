@@ -2,8 +2,11 @@
 
 {% assign teaser = post.header.teaser %}
 {% assign me = "J. Ngnawé" %}
+{% assign first_author_prefix = post.authors | slice: 0, 9 %}
+{% assign is_first_author = false %}
+{% if first_author_prefix == me %}{% assign is_first_author = true %}{% endif %}
 
-<div class="pub">
+<div class="pub" data-pub-item data-category="{{ post.category }}" data-first-author="{{ is_first_author }}">
   {% if teaser %}
     <div class="pub__thumb">
       <a href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true">
@@ -40,10 +43,18 @@
 
     {% include publication-links.html %}
 
-    {% if post.citation and post.citation != "" %}
+    {% if post.bibtex or post.citation and post.citation != "" %}
       <details class="pub__cite">
-        <summary>Citation</summary>
-        <p>{{ post.citation }}</p>
+        <summary>{% if post.bibtex %}Citation &amp; BibTeX{% else %}Citation{% endif %}</summary>
+        {% if post.citation and post.citation != "" %}
+          <p class="pub__cite-text">{{ post.citation }}</p>
+        {% endif %}
+        {% if post.bibtex %}
+          <div class="pub__bibtex-wrap">
+            <button type="button" class="pub__copy" data-copy-btn>Copy BibTeX</button>
+            <pre class="pub__bibtex" data-copy-source><code>{{ post.bibtex | strip | escape }}</code></pre>
+          </div>
+        {% endif %}
       </details>
     {% endif %}
   </div>

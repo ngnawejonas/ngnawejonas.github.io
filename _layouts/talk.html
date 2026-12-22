@@ -28,14 +28,20 @@ layout: default
         <header>
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
           {% if page.read_time %}
-            <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
+            <p class="page__meta"><i class="fas fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
         {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i class="fas fa-fw fa-calendar" aria-hidden="true"></i> Date:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i class="fas fa-fw fa-calendar" aria-hidden="true"></i> Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
         {% endif %}
-        {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
+        {% if page.venue %}<p class="page__meta">{{ page.type | default: "Talk" }}, {{ page.venue }}{% if page.location %}, {{ page.location }}{% endif %}</p>{% endif %}
+        {% if page.slidesurl or page.videourl %}
+          <p class="pub__links">
+            {% if page.slidesurl and page.slidesurl != "" %}<a href="{{ page.slidesurl }}" class="btn btn--info btn--small">Slides</a>{% endif %}
+            {% if page.videourl and page.videourl != "" %}<a href="{{ page.videourl }}" class="btn btn--info btn--small">Video</a>{% endif %}
+          </p>
+        {% endif %}
 
         </header>
       {% endunless %}

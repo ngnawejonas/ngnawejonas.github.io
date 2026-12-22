@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="RobustGenBench overview: 6 datasets and unforeseen perturbations produce 147,020 precomputed adversarial images for GPU-free evaluation of 40 vision backbones and 4 vision-enabled LLMs.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef5f9"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0e7490"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+
+  <!-- Header badge -->
+  <text x="320" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#0f172a">RobustGenBench</text>
+  <text x="320" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#475569">GPU-Free Unforeseen Perturbation Benchmark · NeurIPS 2026</text>
+
+  <!-- Left column: Inputs -->
+  <rect x="24" y="84" width="166" height="226" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="107" y="109" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#0e7490">BENCHMARK SUITE</text>
+
+  <rect x="38" y="122" width="138" height="44" rx="6" fill="#f1f5f9"/>
+  <text x="107" y="142" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1e293b">6 Datasets</text>
+  <text x="107" y="157" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#475569">Fixed splits &amp; protocol</text>
+
+  <rect x="38" y="176" width="138" height="58" rx="6" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1"/>
+  <text x="107" y="196" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#155e75">Adversarial</text>
+  <text x="107" y="213" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#0e7490">ℓ₁ · ℓ₂ · ℓ∞ attacks</text>
+  <text x="107" y="227" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#475569">Unforeseen norms</text>
+
+  <rect x="38" y="244" width="138" height="52" rx="6" fill="#fef3c7" stroke="#fde68a" stroke-width="1"/>
+  <text x="107" y="265" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#92400e">Corruptions</text>
+  <text x="107" y="282" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#78350f">Common shifts</text>
+
+  <!-- Arrow 1 -->
+  <line x1="194" y1="197" x2="228" y2="197" stroke="#0e7490" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Middle column: Precomputed release -->
+  <rect x="234" y="108" width="172" height="178" rx="12" fill="#0e7490"/>
+  <text x="320" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#cffafe">PRECOMPUTED RELEASE</text>
+  <text x="320" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" fill="#ffffff">147,020</text>
+  <text x="320" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#e0f2fe">Adversarial Images</text>
+  <rect x="256" y="224" width="128" height="42" rx="21" fill="#ffffff" fill-opacity="0.16"/>
+  <text x="320" y="243" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">No GPU Required</text>
+  <text x="320" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#cffafe">Supports API-only models</text>
+
+  <!-- Arrow 2 -->
+  <line x1="410" y1="197" x2="444" y2="197" stroke="#0e7490" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Right column: Evaluated models -->
+  <rect x="450" y="84" width="166" height="226" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="533" y="109" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#0e7490">EVALUATED MODELS</text>
+
+  <rect x="464" y="126" width="138" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="533" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800" fill="#0f172a">40</text>
+  <text x="533" y="175" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#334155">Vision Backbones</text>
+  <text x="533" y="191" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b">Robust fine-tuning study</text>
+
+  <rect x="464" y="216" width="138" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="533" y="246" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800" fill="#0f172a">4</text>
+  <text x="533" y="265" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#334155">Vision-Enabled LLMs</text>
+  <text x="533" y="281" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b">Open &amp; API-only models</text>
+
+  <!-- Footer caption bar -->
+  <text x="320" y="338" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b">Shared evaluation protocol for unforeseen adversarial &amp; common perturbations</text>
+</svg>
