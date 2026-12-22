@@ -259,6 +259,14 @@
                 transform: scaleX(1); /* reveal*/
       }
     }
+
+    .masthead__icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15em;
+      line-height: 1;
+    }
   }
 
   .hidden-links {

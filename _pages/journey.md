@@ -1,11 +1,11 @@
 ---
 layout: splash
-title: "Research Journey"
+title: "Research Footprints"
 permalink: /journey/
 author_profile: false
 ---
 
-# Research Journey
+# Research Footprints
 {: .journey-title}
 
 People · Places · Ideas · Connections · Discoveries
@@ -13,9 +13,9 @@ People · Places · Ideas · Connections · Discoveries
 
 <div class="journey" id="journey" data-world="/assets/journey/countries-110m.json" data-world-detail="/assets/journey/countries-50m.json">
   <div class="journey__map">
-    <svg id="journey-svg" class="journey__svg" role="img" aria-label="World map of the places on my research journey. The same places are listed below the map."></svg>
+    <svg id="journey-svg" class="journey__svg" role="img" aria-label="World map of my research footprints. The same places are listed below the map."></svg>
     <noscript>
-      <p class="journey__noscript">Enable JavaScript to explore the interactive world map. All 25 stops on this research journey are listed below.</p>
+      <p class="journey__noscript">Enable JavaScript to explore the interactive world map. All 25 stops on my research footprints are listed below.</p>
     </noscript>
     <div class="journey__controls">
       <button type="button" class="journey__btn" data-journey-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>

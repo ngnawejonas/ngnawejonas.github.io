@@ -51,14 +51,6 @@
   body: >
     A searchable, living dictionary of anthropomorphisms in artificial intelligence. [Source](https://github.com/ngnawejonas/ai-anthropomorphism-dictionary).
 
-- title: "WellMum"
-  url: "https://wellmum.app/en"
-  group: "Initiatives"
-  body: >
-    A postpartum wellness app for mothers, available on iOS and Android. My contributions include
-    conversational AI coaching, food recognition, personalized wellness recommendations and the
-    supporting AI infrastructure.
-
 - title: "Kmer-AI"
   url: "https://kmer-ai.org/"
   role: "Co-founder; host of KmerAI Talks"

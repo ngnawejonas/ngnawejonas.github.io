@@ -10,17 +10,16 @@ main:
   - title: "Publications"
     url: /publications/
 
-  - title: "Projects"
-    url: /projects/
-
   - title: "Talks"
     url: /talks/
 
-  - title: "Research Journey"
-    url: /journey/
-
   - title: "CV"
     url: /files/ngnawejonas-resume.pdf
+
+  - title: "Research Footprints"
+    url: /journey/
+    icon: "fas fa-globe"
+    icon_only: true
 
   - title: "Connect"
     url: /connect/
