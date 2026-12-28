@@ -1,27 +1,37 @@
 {% include base_path %}
+{% include i18n-alternate.html %}
 
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button class="hidden" type="button" aria-label="More navigation links" aria-expanded="false" aria-controls="overflow-navigation"><div class="navicon" aria-hidden="true"></div></button>
+        <button class="hidden" type="button" aria-label="{{ t.more_nav }}" aria-expanded="false" aria-controls="overflow-navigation"><div class="navicon" aria-hidden="true"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}{{ t.home_url }}"{% if page.url == t.home_url %} aria-current="page"{% endif %}>{{ site.title }}</a></li>
           {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
+            {% assign link_title = link.title %}
+            {% assign link_url = link.url %}
+            {% if lang == "fr" %}
+              {% if link.title_fr %}{% assign link_title = link.title_fr %}{% endif %}
+              {% if link.url_fr %}{% assign link_url = link.url_fr %}{% endif %}
+            {% endif %}
+            {% if link_url contains 'http' %}
               {% assign domain = '' %}
               {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}"{% if link.icon_only %} class="masthead__icon-link" aria-label="{{ link.title }}" title="{{ link.title }}"{% endif %}{% if page.url == link.url %} aria-current="page"{% endif %}>{% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% unless link.icon_only %} {{ link.title }}{% endunless %}{% else %}{{ link.title }}{% endif %}</a></li>
+            <li class="masthead__menu-item"><a href="{{ domain }}{{ link_url }}"{% if link.icon_only %} class="masthead__icon-link" aria-label="{{ link_title }}" title="{{ link_title }}"{% endif %}{% if page.url == link_url %} aria-current="page"{% endif %}>{% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% if link.icon_only %}<span class="masthead__icon-label">{{ link_title }}</span>{% else %} {{ link_title }}{% endif %}{% else %}{{ link_title }}{% endif %}</a></li>
           {% endfor %}
         </ul>
         <ul id="overflow-navigation" class="hidden-links hidden"></ul>
       </nav>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
-        <i class="fas fa-moon" aria-hidden="true"></i>
-        <span class="screen-reader-text">Switch to dark mode</span>
-      </button>
+      <div class="masthead__actions">
+        <a class="lang-switch" href="{{ base_path }}{{ alt_url }}" hreflang="{{ alt_lang }}" lang="{{ alt_lang }}" title="{{ t.switch_label }}">{{ t.switch_short }}<span class="screen-reader-text"> – {{ t.switch_label }}</span></a>
+        <button class="theme-toggle" type="button" data-theme-toggle data-label-dark="{{ t.theme_dark }}" data-label-light="{{ t.theme_light }}" aria-pressed="false" aria-label="{{ t.theme_dark }}" title="{{ t.theme_dark }}">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <span class="screen-reader-text">{{ t.theme_dark }}</span>
+        </button>
+      </div>
     </div>
   </div>
 </div>

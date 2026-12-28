@@ -1,4 +1,5 @@
 {% include base_path %}
+{% include i18n %}
 
 <div class="news">
   {% comment %} Pass `limit` to show only the most recent entries (home page). {% endcomment %}
@@ -6,17 +7,25 @@
   {% for item in site.data.news limit: news_limit %}
     {% comment %} `highlight=true` keeps only the entries flagged `highlight: true`. {% endcomment %}
     {% if include.highlight and item.highlight != true %}{% continue %}{% endif %}
+    {% assign item_body = item.body %}
+    {% assign item_alt = item.alt %}
+    {% if lang == "fr" %}
+      {% if item.body_fr %}{% assign item_body = item.body_fr %}{% endif %}
+      {% if item.alt_fr %}{% assign item_alt = item.alt_fr %}{% endif %}
+    {% endif %}
     <div class="news__item">
-      <div class="news__meta">{{ item.date }}</div>
+      <div class="news__meta">{% include i18n-dates.html text=item.date %}</div>
 
       <div class="news__content">
-        {{ item.body | markdownify }}
+        {{ item_body | markdownify }}
 
         {% if item.images %}
           <div class="news__media news__media--gallery">
             {% for photo in item.images %}
+              {% assign photo_alt = photo.alt %}
+              {% if lang == "fr" and photo.alt_fr %}{% assign photo_alt = photo.alt_fr %}{% endif %}
               {% if item.url %}<a href="{{ item.url }}">{% endif %}
-                <img src="{{ photo.image | prepend: '/images/' | prepend: base_path }}" alt="{{ photo.alt }}" loading="lazy">
+                <img src="{{ photo.image | prepend: '/images/' | prepend: base_path }}" alt="{{ photo_alt }}" loading="lazy">
               {% if item.url %}</a>{% endif %}
             {% endfor %}
           </div>
@@ -29,7 +38,7 @@
 
           <div class="news__media">
             {% if item.url %}<a href="{{ item.url }}">{% endif %}
-              <img src="{{ news_img }}" alt="{{ item.alt }}" loading="lazy">
+              <img src="{{ news_img }}" alt="{{ item_alt }}" loading="lazy">
             {% if item.url %}</a>{% endif %}
           </div>
         {% endif %}

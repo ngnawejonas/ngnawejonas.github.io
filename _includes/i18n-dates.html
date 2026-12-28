@@ -1,0 +1,12 @@
+{%- comment -%}
+  Prints a free-text date such as "Nov 2026 – present" in the page's language.
+  Usage: {% include i18n-dates.html text=item.dates %}
+{%- endcomment -%}
+{%- include i18n -%}
+{%- assign i18n_text = include.text -%}
+{%- if lang != "en" -%}
+  {%- for pair in t.date_words -%}
+    {%- assign i18n_text = i18n_text | replace: pair[0], pair[1] -%}
+  {%- endfor -%}
+{%- endif -%}
+{{- i18n_text -}}

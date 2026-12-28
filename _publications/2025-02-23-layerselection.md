@@ -5,6 +5,7 @@ collection: publications
 category: conferences
 permalink: /publication/2025-02-23-layer-selection
 excerpt: 'Layerwise Early Stopping (LEAST): a label-free, gradient-based metric decides when each layer should stop adapting at test time, improving existing test-time adaptation methods while limiting forgetting of pretrained features.'
+excerpt_fr: "Layerwise Early Stopping (LEAST) : un critère fondé sur les gradients, qui ne nécessite pas d’étiquettes, décide quand chaque couche doit cesser de s’adapter au moment du test. La méthode améliore les approches existantes d’adaptation au moment du test tout en limitant l’oubli des représentations apprises au préentraînement."
 header:
   teaser: publications/layer-selection-thumb.png
 date: 2025-02-23

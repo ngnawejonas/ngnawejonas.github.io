@@ -1,0 +1,7 @@
+{%- comment -%}
+  Sets cat_title to the heading of the current publication category
+  (`category`, from site.publication_category) in the page's language.
+{%- endcomment -%}
+{%- assign cat_key = category[0] -%}
+{%- assign cat_title = category[1].title -%}
+{%- if lang != "en" and t.publication_categories[cat_key] -%}{%- assign cat_title = t.publication_categories[cat_key] -%}{%- endif -%}

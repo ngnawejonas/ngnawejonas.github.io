@@ -56,7 +56,9 @@
     }
 
     var isDark = theme === "dark";
-    var label = isDark ? "Switch to light mode" : "Switch to dark mode";
+    var label = isDark
+      ? toggle.getAttribute("data-label-light") || "Switch to light mode"
+      : toggle.getAttribute("data-label-dark") || "Switch to dark mode";
     var icon = toggle.querySelector("i");
     var text = toggle.querySelector(".screen-reader-text");
 
@@ -160,7 +162,7 @@
         var text = source.textContent.trim();
         var done = function() {
           var original = btn.textContent;
-          btn.textContent = "Copied";
+          btn.textContent = btn.getAttribute("data-copied-label") || "Copied";
           setTimeout(function() { btn.textContent = original; }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {

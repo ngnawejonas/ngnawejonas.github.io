@@ -5,6 +5,7 @@ collection: publications
 category: workshops
 permalink: /publication/2022-10-22-robust-mix
 excerpt: 'An extension of Mixup in the frequency domain that regularizes networks to classify from lower-frequency spatial features, improving robustness on ImageNet-C and Stylized ImageNet at little computational overhead.'
+excerpt_fr: "Une extension de Mixup au domaine fréquentiel, qui régularise les réseaux pour qu’ils s’appuient sur des caractéristiques spatiales de plus basse fréquence. Elle améliore la robustesse sur ImageNet-C et Stylized ImageNet pour un surcoût de calcul minime."
 header:
   teaser: publications/robustmix-thumb.jpg
 date: 2022-10-20

@@ -8,6 +8,26 @@
 
   var data = JSON.parse(dataEl.textContent);
   var places = data.places;
+
+  /* On a translated page, the `fr:` block of journey.yml replaces names, countries
+     and notes by place number, and month names in dates are translated. */
+  var lang = (document.documentElement.lang || "en").slice(0, 2);
+  var uiText = {
+    reset: root.getAttribute("data-label-reset") || "Reset view",
+    connected: root.getAttribute("data-label-connected") || "Connected stops: "
+  };
+  var dateWords = [];
+  try { dateWords = JSON.parse(root.getAttribute("data-date-words") || "[]"); } catch (e) { dateWords = []; }
+  var translations = (lang !== "en" && data[lang]) || {};
+  places.forEach(function (p) {
+    var tr = translations[p.n] || {};
+    ["name", "country", "note", "dates"].forEach(function (key) {
+      if (tr[key]) p[key] = tr[key];
+    });
+    if (p.dates && !tr.dates) {
+      dateWords.forEach(function (pair) { p.dates = p.dates.split(pair[0]).join(pair[1]); });
+    }
+  });
   var byNumber = {};
   places.forEach(function (p) { byNumber[p.n] = p; });
 
@@ -59,6 +79,10 @@
     { text: "Atlantic Ocean", at: [-42, 20], kind: "ocean" },
     { text: "Indian Ocean", at: [80, -24], kind: "ocean" }
   ];
+  /* Translated region names, keyed by the English name; each space starts a new line. */
+  var geoNames = {};
+  try { geoNames = JSON.parse(root.getAttribute("data-geo-labels") || "{}") || {}; } catch (e) { geoNames = {}; }
+  GEO_LABELS.forEach(function (d) { if (geoNames[d.text]) d.text = geoNames[d.text]; });
 
   /* Paint: a blue ocean, and land shaded by latitude (green, sand, green, ice).
      Parallels are horizontal in this projection, so a vertical gradient follows them. */
@@ -259,7 +283,7 @@
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.className = "journey__detail-close";
-    closeBtn.textContent = "Reset view";
+    closeBtn.textContent = uiText.reset;
     closeBtn.addEventListener("click", function () {
       setActive(null);
       move(d3.zoomIdentity);
@@ -278,7 +302,7 @@
       var links = document.createElement("p");
       links.className = "journey__detail-links";
       var label = document.createElement("span");
-      label.textContent = "Connected stops: ";
+      label.textContent = uiText.connected;
       links.appendChild(label);
       connected.forEach(function (target, idx) {
         if (idx > 0) links.appendChild(document.createTextNode(" · "));

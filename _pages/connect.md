@@ -4,7 +4,7 @@ title: "Let's Connect"
 author_profile: true
 ---
 
-I am open to Research Scientist and Research Engineer opportunities in industry for 2027, and I'm always glad to talk about research collaborations, consulting, or my journey. Book a slot below or write to [{{ site.author.email }}](mailto:{{ site.author.email }}).
+I am open to research roles in industry for 2027, and I'm always glad to talk about research collaborations, consulting, or my journey. Book a slot below or write to [{{ site.author.email }}](mailto:{{ site.author.email }}).
 
 **Schedule a 1:1 →**
 

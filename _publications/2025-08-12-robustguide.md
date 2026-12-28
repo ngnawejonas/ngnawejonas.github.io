@@ -5,6 +5,7 @@ collection: publications
 category: workshops
 permalink: /publication/2025-08-12-robust-generalization-guide
 excerpt: 'An empirical study of robust fine-tuning across 6 datasets, 40 pretrained architectures, 2 specialized losses and 3 adaptation protocols (1,440 training configurations). Convolutional networks pretrained in a supervised manner on large datasets often perform best, confirming some prior design assumptions and challenging others.'
+excerpt_fr: "Une étude empirique du réglage fin robuste portant sur 6 jeux de données, 40 architectures préentraînées, 2 fonctions de perte spécialisées et 3 protocoles d’adaptation, soit 1 440 configurations d’entraînement. Les réseaux convolutifs préentraînés de façon supervisée sur de grands jeux de données obtiennent souvent les meilleurs résultats, ce qui confirme certaines hypothèses de conception et en remet d’autres en cause."
 header:
   teaser: publications/robust-generalization-guide-thumb.png
 date: 2025-08-12

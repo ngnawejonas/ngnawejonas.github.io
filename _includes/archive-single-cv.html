@@ -1,4 +1,5 @@
 {% include base_path %}
+{% include i18n %}
 
 {% if post.header.teaser %}
   {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
@@ -6,10 +7,19 @@
   {% assign teaser = site.teaser %}
 {% endif %}
 
+{% assign cv_title = post.title %}
+{% assign cv_type = post.type %}
+{% assign cv_venue = post.venue %}
+{% if lang == "fr" %}
+  {% if post.title_fr %}{% assign cv_title = post.title_fr %}{% endif %}
+  {% if post.type_fr %}{% assign cv_type = post.type_fr %}{% endif %}
+  {% if post.venue_fr %}{% assign cv_venue = post.venue_fr %}{% endif %}
+{% endif %}
+
 {% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+  {% assign title = cv_title | markdownify | remove: "<p>" | remove: "</p>" %}
 {% else %}
-  {% assign title = post.title %}
+  {% assign title = cv_title %}
 {% endif %}
 
 <li class="{{ include.type | default: "list" }}__item">
@@ -27,7 +37,7 @@
     {% endif %}
     <h3 class="archive__item-title" itemprop="headline">
       {% if post.link %}
-        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fas fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fas fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">{{ t.permalink }}</span></a>
       {% else %}
         <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
       {% endif %}
@@ -35,6 +45,6 @@
     {% if post.read_time %}
       <p class="page__meta"><i class="fas fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
-    {% if post.citation and post.citation != "" %}<p class="archive__item-excerpt" itemprop="description">{{ post.citation }}</p>{% elsif post.venue %}<p class="archive__item-excerpt" itemprop="description">{{ post.type }}, {{ post.venue }}{% if post.date %}, {{ post.date | date: '%Y' }}{% endif %}</p>{% endif %}
+    {% if post.citation and post.citation != "" %}<p class="archive__item-excerpt" itemprop="description">{{ post.citation }}</p>{% elsif post.venue %}<p class="archive__item-excerpt" itemprop="description">{{ cv_type }}, {{ cv_venue }}{% if post.date %}, {{ post.date | date: '%Y' }}{% endif %}</p>{% endif %}
   </article>
 </li>

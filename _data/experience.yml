@@ -6,14 +6,21 @@
 #   dates    — free text
 #   location — city, country
 #   body     — markdown, one or two sentences on the concrete work
+#   role_fr, org_fr, url_fr, location_fr, body_fr — French versions for /fr/
+#              (optional; English is used when left out; dates are translated
+#              automatically)
 
 - org: "Inria"
   url: "https://www.inria.fr/en"
+  url_fr: "https://www.inria.fr/fr"
   role: "Visiting Researcher"
+  role_fr: "Chercheur invité"
   dates: "Nov 2026 – present"
   location: "Nice / Sophia Antipolis, France"
   body: >
     Reliable and efficient large vision–language models.
+  body_fr: >
+    Fiabilité et efficacité des grands modèles vision–langage.
 
 - org: "Vector Institute"
   url: "https://vectorinstitute.ai/"
@@ -23,23 +30,36 @@
   body: >
     Optimized LLM inference serving for AutoInference.ai: tuned the vLLM serving configuration
     to increase goodput and reduce latency.
+  body_fr: >
+    Optimisation de l’inférence des LLM en production pour AutoInference.ai : réglage de la
+    configuration de vLLM pour augmenter le goodput et réduire la latence.
 
 - org: "Stanford University (SAIL · STAIR Lab)"
+  org_fr: "Université Stanford (SAIL · STAIR Lab)"
   url: "https://stairlab.stanford.edu/members/jonas_ngnawe.html"
   role: "Visiting Student Researcher"
+  role_fr: "Doctorant visiteur"
   dates: "Oct 2025 – Mar 2026"
   location: "Palo Alto, USA"
+  location_fr: "Palo Alto, États-Unis"
   body: >
     Safety, robustness and uncertainty estimation in multimodal vision–language models,
     with [Prof. Sanmi Koyejo](https://cs.stanford.edu/~sanmi/).
+  body_fr: >
+    Sécurité, robustesse et estimation de l’incertitude des modèles multimodaux vision–langage,
+    auprès de [Sanmi Koyejo](https://cs.stanford.edu/~sanmi/).
 
 - org: "Mila · Université Laval"
   url: "https://mila.quebec/en/directory/jonas-ngnawe"
   role: "PhD Candidate"
+  role_fr: "Doctorant"
   dates: "2021 – present"
   location: "Québec City, Canada"
+  location_fr: "Québec, Canada"
   body: >
     Adversarial robustness, robust fine-tuning, reliability assessment and learning dynamics.
+  body_fr: >
+    Robustesse adversariale, réglage fin robuste, évaluation de la fiabilité et dynamique d’apprentissage.
 
 - org: "Google Brain"
   role: "Google AI Resident"
@@ -48,3 +68,7 @@
   body: >
     Robust training methods ([Robustmix](/publication/2022-10-22-robust-mix)) and model compression
     through pruning and mixed-precision quantization, mentored by [Yann Dauphin](https://www.dauphin.io/).
+  body_fr: >
+    Méthodes d’entraînement robustes ([Robustmix](/publication/2022-10-22-robust-mix)) et compression
+    de modèles par élagage et quantification en précision mixte, sous l’encadrement de
+    [Yann Dauphin](https://www.dauphin.io/).

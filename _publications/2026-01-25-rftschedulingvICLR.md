@@ -5,9 +5,11 @@ collection: publications
 category: conferences
 permalink: /publication/2025-09-27-epsilon-scheduling
 excerpt: 'Fine-tuning non-robust pretrained models with a robust objective can impede task adaptation early in training and lead to *suboptimal transfer*. *Epsilon-Scheduling*, a schedule over the perturbation strength used during training, prevents it and consistently improves *expected robustness* across six pretrained models and five datasets.'
+excerpt_fr: "Le réglage fin de modèles préentraînés non robustes avec un objectif robuste peut freiner l’adaptation à la tâche en début d’entraînement et mener à un *transfert sous-optimal*. L’*Epsilon-Scheduling*, qui fait varier l’intensité de la perturbation au fil de l’entraînement, évite ce phénomène et améliore systématiquement la *robustesse attendue* sur six modèles préentraînés et cinq jeux de données."
 selected: 2
 short_title: "Epsilon-Scheduling"
 tagline: "Mitigating suboptimal transfer in robust fine-tuning of non-robust pretrained models by scheduling the adversarial perturbation strength."
+tagline_fr: "Atténuer le transfert sous-optimal lors du réglage fin robuste de modèles préentraînés non robustes, en planifiant l’intensité de la perturbation adversariale."
 header:
   teaser: publications/epsilon-scheduling-thumb.png
 date: 2026-01-25

@@ -1,14 +1,27 @@
+{% include i18n %}
 <div class="xp">
   {% for job in site.data.experience %}
+    {% assign job_role = job.role %}
+    {% assign job_org = job.org %}
+    {% assign job_url = job.url %}
+    {% assign job_location = job.location %}
+    {% assign job_body = job.body %}
+    {% if lang == "fr" %}
+      {% if job.role_fr %}{% assign job_role = job.role_fr %}{% endif %}
+      {% if job.org_fr %}{% assign job_org = job.org_fr %}{% endif %}
+      {% if job.url_fr %}{% assign job_url = job.url_fr %}{% endif %}
+      {% if job.location_fr %}{% assign job_location = job.location_fr %}{% endif %}
+      {% if job.body_fr %}{% assign job_body = job.body_fr %}{% endif %}
+    {% endif %}
     <div class="xp__item">
-      <div class="xp__meta">{{ job.dates }}</div>
+      <div class="xp__meta">{% include i18n-dates.html text=job.dates %}</div>
       <div class="xp__content">
         <p class="xp__head">
-          <strong>{{ job.role }}</strong>,
-          {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}
-          <span class="xp__place">{{ job.location }}</span>
+          <strong>{{ job_role }}</strong>,
+          {% if job_url %}<a href="{{ job_url }}">{{ job_org }}</a>{% else %}{{ job_org }}{% endif %}
+          <span class="xp__place">{{ job_location }}</span>
         </p>
-        {{ job.body | markdownify }}
+        {{ job_body | markdownify }}
       </div>
     </div>
   {% endfor %}

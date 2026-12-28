@@ -1,0 +1,146 @@
+# Interface strings for the English and French versions of the site.
+#
+# A page is French when its front matter has `lang: fr` (all pages in _pages/fr/).
+# Includes read these strings through `{% include i18n %}`, which sets:
+#   lang  — "en" or "fr"
+#   t     — the block below for that language
+#   ui    — the matching theme strings from _data/ui-text.yml
+#
+# To translate a data entry (news, experience, projects, journey, publications),
+# add the same field with a `_fr` suffix next to the English one, e.g. `body_fr`.
+# Entries without a French field fall back to English.
+
+en:
+  locale: "en-US"
+  og_locale: "en_US"
+  home_url: "/"
+  name: "English"
+  switch_label: "Version française"
+  switch_short: "FR"
+  skip_link: "Skip to main content"
+  more_nav: "More navigation links"
+  theme_dark: "Switch to dark mode"
+  theme_light: "Switch to light mode"
+  follow: "Follow"
+  copy_bibtex: "Copy BibTeX"
+  copied: "Copied"
+  citation: "Citation"
+  citation_bibtex: "Citation &amp; BibTeX"
+  first_author: "First author"
+  all: "All"
+  filter_label: "Filter publications"
+  scholar_note: 'For the most up-to-date list of my publications, visit <a href="%url%">my Google Scholar profile</a>.'
+  paper: "Paper"
+  neurips_page: "NeurIPS page"
+  project: "Project"
+  project_page: "Project page"
+  code: "Code"
+  slides: "Slides"
+  video: "Video"
+  preprint: "Preprint"
+  talk: "Talk"
+  permalink: "Permalink"
+  updated: "Site last updated"
+  sitemap: "Sitemap"
+  fork_of: "a fork of"
+  journey:
+    map_label: "World map of my research footprints. The same places are listed below the map."
+    noscript: "Enable JavaScript to explore the interactive world map. All %count% stops on my research footprints are listed below."
+    zoom_in: "Zoom in"
+    zoom_out: "Zoom out"
+    reset: "Reset"
+    reset_view: "Reset view"
+    legend: "Travel route"
+    connected: "Connected stops: "
+    hint: "Drag to move, pinch or use the buttons to zoom, and select a place to fly there."
+
+fr:
+  locale: "fr"
+  og_locale: "fr_FR"
+  home_url: "/fr/"
+  name: "Français"
+  switch_label: "English version"
+  switch_short: "EN"
+  skip_link: "Aller au contenu principal"
+  more_nav: "Plus de liens de navigation"
+  theme_dark: "Passer au mode sombre"
+  theme_light: "Passer au mode clair"
+  follow: "Suivre"
+  copy_bibtex: "Copier le BibTeX"
+  copied: "Copié !"
+  citation: "Citation"
+  citation_bibtex: "Citation et BibTeX"
+  first_author: "Premier auteur"
+  all: "Toutes"
+  filter_label: "Filtrer les publications"
+  scholar_note: 'La liste complète et à jour de mes publications se trouve sur <a href="%url%">mon profil Google Scholar</a>.'
+  paper: "Article"
+  neurips_page: "Page NeurIPS"
+  project: "Projet"
+  project_page: "Page du projet"
+  code: "Code"
+  slides: "Diapositives"
+  video: "Vidéo"
+  preprint: "Prépublication"
+  talk: "Exposé"
+  permalink: "Lien permanent"
+  updated: "Dernière mise à jour :"
+  sitemap: "Plan du site"
+  fork_of: "un fork de"
+  journey:
+    map_label: "Carte du monde de mon parcours de recherche. Les mêmes lieux sont repris sous la carte."
+    noscript: "Activez JavaScript pour explorer la carte interactive. Les %count% étapes de mon parcours sont reprises ci-dessous."
+    zoom_in: "Zoom avant"
+    zoom_out: "Zoom arrière"
+    reset: "Réinitialiser"
+    reset_view: "Réinitialiser la vue"
+    legend: "Itinéraire"
+    connected: "Liaisons : "
+    hint: "Faites glisser la carte pour la déplacer, pincez ou utilisez les boutons pour zoomer, puis choisissez un lieu pour vous y rendre."
+    # Region names drawn on the map, keyed by their English name. Each space
+    # starts a new line on the map; \u00a0 is a space that keeps words together.
+    geo:
+      "North America": "Amérique du\u00a0Nord"
+      "South America": "Amérique du\u00a0Sud"
+      "Europe": "Europe"
+      "Africa": "Afrique"
+      "Asia": "Asie"
+      "Australia": "Australie"
+      "Pacific Ocean": "Océan Pacifique"
+      "Atlantic Ocean": "Océan Atlantique"
+      "Indian Ocean": "Océan Indien"
+  site_description: "Jonas Ngnawé — chercheur en IA, pour une IA sûre, efficace et fiable. Doctorant à Mila et à l’Université Laval ; travaux sur l’interprétabilité mécaniste des modèles vision–langage, la robustesse adversariale, l’évaluation de la fiabilité et la dynamique d’apprentissage."
+  bio: "Chercheur en IA | IA sûre, efficace et fiable"
+  location: "Québec, Canada"
+  # Free-text dates ("Dec 2026", "Nov 2026 – present") are translated by
+  # replacing each English word with its French counterpart, in this order.
+  date_words:
+    - ["Jan", "janv."]
+    - ["Feb", "févr."]
+    - ["Mar", "mars"]
+    - ["Apr", "avr."]
+    - ["May", "mai"]
+    - ["Jun", "juin"]
+    - ["Jul", "juil."]
+    - ["Aug", "août"]
+    - ["Sep", "sept."]
+    - ["Oct", "oct."]
+    - ["Nov", "nov."]
+    - ["Dec", "déc."]
+    - ["present", "aujourd’hui"]
+    - ["Since", "Depuis"]
+  months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+  talk_types:
+    Keynote: "Conférence invitée"
+    Talk: "Exposé"
+  locations:
+    Online: "en ligne"
+  languages:
+    French: "en français"
+    English: "en anglais"
+  publication_categories:
+    arxiv: "Prépublications"
+    conferences: "Articles de conférence"
+    workshops: "Articles d’atelier"
+    books: "Livres"
+    manuscripts: "Articles de revue"

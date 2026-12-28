@@ -113,11 +113,11 @@ fr: &DEFAULT_FR
   comments_title             :
   more_label                 : "Lire plus"
   related_label              : "Vous pourriez aimer"
-  follow_label               : "Suivez moi"
+  follow_label               : "Suivre :"
   feed_label                 : "Flux"
-  powered_by                 : "Propulsé par"
+  powered_by                 : "propulsé par"
   website_label              : "Site"
-  email_label                : "Email"
+  email_label                : "Courriel"
   recent_posts               : "Posts récents"
   undefined_wpm              : "Le paramètre words_per_minute n'est pas défini dans _config.yml"
   comment_form_info          :

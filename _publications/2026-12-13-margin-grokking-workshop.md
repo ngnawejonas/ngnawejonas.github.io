@@ -5,6 +5,7 @@ collection: publications
 category: workshops
 permalink: /publication/2026-12-13-margin-grokking-workshop
 excerpt: 'We track instance margins (logit margin and distance to the decision boundary) as progress measures for grokking: test margins stay low during memorization and rise with delayed generalization.'
+excerpt_fr: "Nous suivons les marges des exemples (marge des logits et distance à la frontière de décision) comme indicateurs de progression du grokking : les marges en test restent faibles pendant la phase de mémorisation, puis augmentent avec la généralisation tardive."
 date: 2026-12-13
 venue: 'NeurIPS 2026 Workshop — Neural Network Artifacts as a New Data Modality'
 paperurl: 'https://openreview.net/forum?id=qvFYyLjhPZ'

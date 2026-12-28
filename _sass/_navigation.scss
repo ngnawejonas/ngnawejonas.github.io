@@ -267,6 +267,16 @@
       font-size: 1.15em;
       line-height: 1;
     }
+
+    /* Icon-only links show just the icon in the bar… */
+    .masthead__icon-label {
+      display: none;
+    }
+  }
+
+  /* …and their name too once they move into the overflow menu. */
+  .hidden-links .masthead__icon-label {
+    margin-left: 0.5em;
   }
 
   .hidden-links {

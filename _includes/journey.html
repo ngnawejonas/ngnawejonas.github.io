@@ -1,0 +1,48 @@
+{% comment %}
+  Interactive map of _data/journey.yml, shared by /journey/ and /fr/journey/.
+  French names and notes come from the `fr:` block of that file; journey.js
+  applies them when the page language is French.
+{% endcomment %}
+{% include i18n %}
+{% assign j = t.journey %}
+{% assign stop_count = site.data.journey.places.size | append: "" %}
+<div class="journey" id="journey" data-world="/assets/journey/countries-110m.json" data-world-detail="/assets/journey/countries-50m.json" data-label-reset="{{ j.reset_view }}" data-label-connected="{{ j.connected }}"{% if lang != "en" %} data-date-words="{{ t.date_words | jsonify | escape }}"{% endif %}{% if j.geo %} data-geo-labels="{{ j.geo | jsonify | escape }}"{% endif %}>
+  <div class="journey__map">
+    <svg id="journey-svg" class="journey__svg" role="img" aria-label="{{ j.map_label }}"></svg>
+    <noscript>
+      <p class="journey__noscript">{{ j.noscript | replace: "%count%", stop_count }}</p>
+    </noscript>
+    <div class="journey__controls">
+      <button type="button" class="journey__btn" data-journey-zoom="in" aria-label="{{ j.zoom_in }}" title="{{ j.zoom_in }}">+</button>
+      <button type="button" class="journey__btn" data-journey-zoom="out" aria-label="{{ j.zoom_out }}" title="{{ j.zoom_out }}">−</button>
+      <button type="button" class="journey__btn journey__btn--text" data-journey-zoom="reset">{{ j.reset }}</button>
+    </div>
+    <div class="journey__legend" aria-hidden="true"><span class="journey__legend-line"></span>{{ j.legend }}</div>
+  </div>
+
+  <div class="journey__detail" id="journey-detail" aria-live="polite" hidden></div>
+
+  {% comment %} One tile per place. A sketch named after the place number (01.png … or .svg) in assets/journey/towns/ fills the tile. {% endcomment %}
+  {% assign towns = site.static_files | where_exp: "f", "f.path contains '/assets/journey/towns/'" %}
+  <ul class="journey__towns">
+    {% for place in site.data.journey.places %}
+      {% assign num = place.n | prepend: "0" | slice: -2, 2 %}
+      {% assign symbol = towns | where: "basename", num | first %}
+      {% assign place_name = place.name %}
+      {% assign place_country = place.country %}
+      {% if lang != "en" %}
+        {% assign place_tr = site.data.journey[lang][place.n] %}
+        {% if place_tr.name %}{% assign place_name = place_tr.name %}{% endif %}
+        {% if place_tr.country %}{% assign place_country = place_tr.country %}{% endif %}
+      {% endif %}
+      <li><button type="button" class="journey__town" data-journey-place="{{ place.n }}" title="{{ place_name }}, {{ place_country }}"><span class="journey__town-art">{% if symbol %}<img src="{{ symbol.path }}" alt="" loading="lazy">{% endif %}<span class="journey__num">{{ place.n }}</span></span><span class="journey__town-name">{{ place_name }}</span></button></li>
+    {% endfor %}
+  </ul>
+</div>
+
+<p class="journey__hint">{{ j.hint }}</p>
+
+<script type="application/json" id="journey-data">{{ site.data.journey | jsonify }}</script>
+<script src="/assets/journey/d3.min.js" defer></script>
+<script src="/assets/journey/topojson-client.min.js" defer></script>
+<script src="/assets/journey/journey.js" defer></script>

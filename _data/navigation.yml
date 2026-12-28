@@ -5,21 +5,31 @@
 # prevent it from being included in the site.
 #
 # The site title on the left of the masthead already links home.
+#
+# title_fr and url_fr are used on the French pages (/fr/...); without them the
+# English title and URL are kept.
 
 main:
   - title: "Publications"
     url: /publications/
+    url_fr: /fr/publications/
 
   - title: "Talks"
+    title_fr: "Exposés"
     url: /talks/
+    url_fr: /fr/talks/
 
   - title: "CV"
     url: /files/ngnawejonas-resume.pdf
 
+  - title: "Connect"
+    title_fr: "Contact"
+    url: /connect/
+    url_fr: /fr/connect/
+
   - title: "Research Footprints"
+    title_fr: "Parcours de recherche"
     url: /journey/
+    url_fr: /fr/journey/
     icon: "fas fa-globe"
     icon_only: true
-
-  - title: "Connect"
-    url: /connect/

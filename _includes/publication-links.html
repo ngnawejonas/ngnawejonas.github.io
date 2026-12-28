@@ -3,23 +3,24 @@
   Liquid, so every link is tested for content as well — otherwise a blank
   `slidesurl:` renders a dead button.
 {% endcomment %}
+{% include i18n %}
 <p class="pub__links">
   {% if post.paperurl and post.paperurl != "" %}
-    <a href="{{ post.paperurl }}" class="btn btn--info btn--small">Paper</a>
+    <a href="{{ post.paperurl }}" class="btn btn--info btn--small">{{ t.paper }}</a>
   {% endif %}
   {% if post.posterurl and post.posterurl != "" %}
-    <a href="{{ post.posterurl }}" class="btn btn--info btn--small">NeurIPS page</a>
+    <a href="{{ post.posterurl }}" class="btn btn--info btn--small">{{ t.neurips_page }}</a>
   {% endif %}
   {% if post.projecturl and post.projecturl != "" %}
-    <a href="{{ post.projecturl }}" class="btn btn--info btn--small">Project page</a>
+    <a href="{{ post.projecturl }}" class="btn btn--info btn--small">{{ t.project_page }}</a>
   {% endif %}
   {% if post.codeurl and post.codeurl != "" %}
-    <a href="{{ post.codeurl }}" class="btn btn--info btn--small">Code</a>
+    <a href="{{ post.codeurl }}" class="btn btn--info btn--small">{{ t.code }}</a>
   {% endif %}
   {% if post.slidesurl and post.slidesurl != "" %}
-    <a href="{{ post.slidesurl }}" class="btn btn--info btn--small">Slides</a>
+    <a href="{{ post.slidesurl }}" class="btn btn--info btn--small">{{ t.slides }}</a>
   {% endif %}
   {% if post.videourl and post.videourl != "" %}
-    <a href="{{ post.videourl }}" class="btn btn--info btn--small">Video</a>
+    <a href="{{ post.videourl }}" class="btn btn--info btn--small">{{ t.video }}</a>
   {% endif %}
 </p>

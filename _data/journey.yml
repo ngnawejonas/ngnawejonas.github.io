@@ -3,6 +3,9 @@
 #   places — n is the number shown on the marker; lon/lat in decimal degrees;
 #            optional dates and note appear in the detail bar when selected
 #   routes — pairs of place numbers joined by a line
+#   fr     — French text for /fr/journey/, by place number; any field left out
+#            (name, country, note, dates) falls back to English. Month names in
+#            dates are translated automatically.
 
 places:
   - { n: 1,  name: "Yaoundé",          country: "Cameroon",       lon: 11.5021,   lat: 3.8480,  dates: "2011 – 2016", note: "Engineering Degree in Computer Engineering at École Nationale Supérieure Polytechnique de Yaoundé; co-founder of Kmer-AI and co-organizer of MLPC." }
@@ -56,3 +59,27 @@ routes:
   - [9, 12]
   - [12, 22]
   - [23, 1]
+
+fr:
+  1:  { country: "Cameroun", note: "Diplôme d’ingénieur en génie informatique à l’École Nationale Supérieure Polytechnique de Yaoundé ; cofondateur de Kmer-AI et co-organisateur du MLPC." }
+  2:  { note: "Master en apprentissage automatique à l’AMMI (African Master’s of Machine Intelligence) d’AIMS ; co-organisateur du premier Deep Learning IndabaX Rwanda." }
+  3:  { name: "Londres", country: "Royaume-Uni", note: "Participation à la Machine Learning Summer School (MLSS 2019)." }
+  5:  { note: "AI Resident chez Google Brain : robustesse dans le domaine fréquentiel (Robustmix), élagage et quantification en précision mixte." }
+  7:  { country: "États-Unis" }
+  8:  { name: "Québec", note: "Doctorat en informatique à l’Université Laval (IID) et à Mila – Institut québécois d’intelligence artificielle, dans le cadre du projet DEEL." }
+  9:  { note: "La communauté de recherche de Mila – Institut québécois d’intelligence artificielle, et le Montreal AI Symposium." }
+  10: { note: "NeurIPS 2024 : article Margin Consistency, panéliste au Black in AI Workshop et lauréat du Neptune.ai Paper Communication Challenge." }
+  11: { note: "Participation à la Deep Learning & Reinforcement Learning Summer School (DLRL 2025)." }
+  12: { name: "Philadelphie", country: "États-Unis", note: "AAAI 2025 : Layerwise Early Stopping (LEAST), pour l’adaptation au moment du test." }
+  13: { country: "États-Unis", note: "Doctorant visiteur à l’Université Stanford (SAIL · STAIR Lab), auprès de Sanmi Koyejo." }
+  14: { country: "États-Unis" }
+  15: { country: "États-Unis" }
+  16: { note: "Chercheur invité à Inria / Université Côte d’Azur, sur la fiabilité et l’efficacité des grands modèles vision–langage." }
+  17: { note: "Collaboration avec Frédéric Precioso au sein de l’équipe Maasai (Inria / I3S)." }
+  18: { country: "Cameroun", note: "Master en sciences mathématiques et assistant d’enseignement à AIMS Cameroon ; ingénieur informatique chez GroupOne." }
+  19: { country: "Suisse" }
+  20: { note: "Machine Learning Associate au Vector Institute : optimisation de l’inférence des LLM avec vLLM." }
+  22: { country: "Brésil", note: "ICLR 2026 : Robust Fine-Tuning from Non-Robust Pretrained Models with Epsilon-Scheduling." }
+  23: { note: "Atelier de NeurIPS 2026 (Palais des congrès) : Margin-based Progress Measures for Grokking." }
+  24: { country: "Australie", note: "NeurIPS 2026 (piste Evaluations & Datasets) : RobustGenBench." }
+  25: { country: "Cameroun", note: "Développeur logiciel stagiaire chez Bolloré Africa Logistics : automatisation de la revue des droits d’accès et détection d’anomalies." }

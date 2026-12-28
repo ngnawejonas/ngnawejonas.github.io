@@ -13,7 +13,7 @@ I am completing my PhD in Computer Science at [Mila – Quebec AI Institute](htt
 
 I am currently a visiting researcher at [Inria](https://www.inria.fr/en). Previously, I was a Machine Learning Associate at the [Vector Institute](https://vectorinstitute.ai/) and an AI Resident at Google Brain.
 
-**I am open to Research Scientist and Research Engineer opportunities in industry for 2027.**
+**I am open to research roles in industry for 2027.**
 
 <p class="home__links">
   <a class="btn btn--info" href="/files/ngnawejonas-resume.pdf"><i class="fas fa-file-alt" aria-hidden="true"></i> CV</a>

@@ -3,18 +3,27 @@
     home=true   — only entries flagged `home: true`, ungrouped (home page)
     group="..." — only entries of that group
 {% endcomment %}
+{% include i18n %}
 <div class="xp">
   {% for project in site.data.projects %}
     {% if include.home and project.home != true %}{% continue %}{% endif %}
     {% if include.group and project.group != include.group %}{% continue %}{% endif %}
+    {% assign project_title = project.title %}
+    {% assign project_role = project.role %}
+    {% assign project_body = project.body %}
+    {% if lang == "fr" %}
+      {% if project.title_fr %}{% assign project_title = project.title_fr %}{% endif %}
+      {% if project.role_fr %}{% assign project_role = project.role_fr %}{% endif %}
+      {% if project.body_fr %}{% assign project_body = project.body_fr %}{% endif %}
+    {% endif %}
     <div class="xp__item">
-      <div class="xp__meta">{{ project.dates }}</div>
+      <div class="xp__meta">{% include i18n-dates.html text=project.dates %}</div>
       <div class="xp__content">
         <p class="xp__head">
-          <strong>{% if project.url %}<a href="{{ project.url }}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</strong>
-          {% if project.role %}<span class="xp__place">{{ project.role }}</span>{% endif %}
+          <strong>{% if project.url %}<a href="{{ project.url }}">{{ project_title }}</a>{% else %}{{ project_title }}{% endif %}</strong>
+          {% if project_role %}<span class="xp__place">{{ project_role }}</span>{% endif %}
         </p>
-        {{ project.body | markdownify }}
+        {{ project_body | markdownify }}
       </div>
     </div>
   {% endfor %}

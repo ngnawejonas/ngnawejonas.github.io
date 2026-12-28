@@ -1,0 +1,43 @@
+{% comment %}
+  Body of the Publications page, shared by /publications/ and /fr/publications/.
+{% endcomment %}
+{% include base_path %}
+{% include i18n %}
+
+{% if site.author.googlescholar %}
+  <div class="wordwrap">{{ t.scholar_note | replace: "%url%", site.author.googlescholar }}</div>
+{% endif %}
+
+<div class="pub__filters" role="group" aria-label="{{ t.filter_label }}" data-pub-filters>
+  <button type="button" class="pub__filter is-active" data-pub-filter="all" aria-pressed="true">{{ t.all }}</button>
+  {% if site.publication_category %}
+    {% for category in site.publication_category %}
+      {% include publication-category-title %}
+      {% assign has_items = site.publications | where: "category", category[0] %}
+      {% if has_items.size > 0 %}
+        <button type="button" class="pub__filter" data-pub-filter="{{ category[0] }}" aria-pressed="false">{{ cat_title }}</button>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  <button type="button" class="pub__filter" data-pub-filter="first-author" aria-pressed="false">{{ t.first_author }}</button>
+</div>
+
+<!-- New style rendering if publication categories are defined -->
+{% if site.publication_category %}
+  {% for category in site.publication_category %}
+    {% include publication-category-title %}
+    {% assign cat_posts = site.publications | where: "category", category[0] | reverse %}
+    {% if cat_posts.size > 0 %}
+      <section class="pub__group" data-pub-group="{{ category[0] }}">
+        <h2 class="pub__section">{{ cat_title }}</h2><hr />
+        {% for post in cat_posts %}
+          {% include publication-single.html %}
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% endfor %}
+{% else %}
+  {% for post in site.publications reversed %}
+    {% include publication-single.html %}
+  {% endfor %}
+{% endif %}

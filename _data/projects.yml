@@ -6,16 +6,23 @@
 #   dates      — free text
 #   group      — "Engineering" | "Initiatives" | "Research software" | "Community"
 #   body       — markdown, one or two sentences
+#   title_fr, role_fr, body_fr — French versions for /fr/ (optional; English
+#              is used when left out; dates are translated automatically)
 
 - title: "LLM Inference Optimization"
+  title_fr: "Optimisation de l’inférence des LLM"
   role: "Machine Learning Associate, Vector Institute"
   dates: "2026"
   group: "Engineering"
   body: >
     Optimizing large language model serving with vLLM for AutoInference.ai, focusing on throughput,
     latency and goodput under varying workload conditions.
+  body_fr: >
+    Optimisation du déploiement de grands modèles de langage avec vLLM pour AutoInference.ai :
+    débit, latence et goodput sous des charges de travail variées.
 
 - title: "Mind the Spike — project page"
+  title_fr: "Mind the Spike — page du projet"
   url: "/mind-the-spike/"
   role: "First author"
   dates: "2026"
@@ -23,6 +30,10 @@
   body: >
     Interactive companion to the paper on visual massive activations in large vision–language
     models: figures, a video overview and BibTeX.
+  role_fr: "Premier auteur"
+  body_fr: >
+    Site interactif qui accompagne l’article sur les activations massives visuelles dans les grands
+    modèles vision–langage : figures, présentation vidéo et BibTeX.
 
 - title: "Epsilon-Scheduling"
   url: "https://github.com/ngnawejonas/EpsilonScheduling"
@@ -32,6 +43,10 @@
   body: >
     Pipeline to reproduce the training, evaluation and figures of the ICLR 2026 paper on robust
     fine-tuning from non-robust pretrained models.
+  role_fr: "Premier auteur"
+  body_fr: >
+    Code permettant de reproduire l’entraînement, l’évaluation et les figures de l’article ICLR 2026
+    sur le réglage fin robuste de modèles préentraînés non robustes.
 
 - title: "Margin Consistency"
   url: "https://github.com/ngnawejonas/margin-consistency"
@@ -41,6 +56,10 @@
   body: >
     Code for the NeurIPS 2024 paper: input-margin estimation with several attacks and the analysis
     linking it to the logit margin.
+  role_fr: "Premier auteur"
+  body_fr: >
+    Code de l’article NeurIPS 2024 : estimation de la marge dans l’espace d’entrée à l’aide de
+    plusieurs attaques, et analyse de son lien avec la marge des logits.
 
 - title: "The Human Words We Give Machines"
   url: "https://ngnawejonas.github.io/ai-anthropomorphism-dictionary/"
@@ -50,6 +69,9 @@
   home: true
   body: >
     A searchable, living dictionary of anthropomorphisms in artificial intelligence. [Source](https://github.com/ngnawejonas/ai-anthropomorphism-dictionary).
+  role_fr: "Auteur"
+  body_fr: >
+    Un dictionnaire vivant et consultable des anthropomorphismes en intelligence artificielle. [Code source](https://github.com/ngnawejonas/ai-anthropomorphism-dictionary).
 
 - title: "Kmer-AI"
   url: "https://kmer-ai.org/"
@@ -60,6 +82,10 @@
   body: >
     Association promoting AI and machine learning in Cameroon. I host the
     [KmerAI Talks](https://kmer-ai.org/kmeraitalks.html) series.
+  role_fr: "Cofondateur ; animateur des KmerAI Talks"
+  body_fr: >
+    Association qui promeut l’IA et l’apprentissage automatique au Cameroun. J’y anime la série
+    [KmerAI Talks](https://kmer-ai.org/kmeraitalks.html).
 
 - title: "Machine Learning Projects Competition (MLPC)"
   role: "Co-organizer"
@@ -67,14 +93,22 @@
   group: "Community"
   body: >
     Machine learning projects competition at Polytechnique Yaoundé.
+  role_fr: "Co-organisateur"
+  body_fr: >
+    Concours de projets d’apprentissage automatique organisé à Polytechnique Yaoundé.
 
 - title: "Interpolate workshop @ NeurIPS 2022"
+  title_fr: "Atelier Interpolate à NeurIPS 2022"
   url: "https://sites.google.com/view/interpolation-workshop"
   role: "Organizing committee"
   dates: "2022"
   group: "Community"
   body: >
     First Workshop on Interpolation Regularizers and Beyond.
+  role_fr: "Membre du comité d’organisation"
+  body_fr: >
+    First Workshop on Interpolation Regularizers and Beyond, premier atelier consacré aux
+    régularisations par interpolation.
 
 - title: "Deep Learning IndabaX Rwanda"
   role: "Co-organizer"
@@ -82,3 +116,6 @@
   group: "Community"
   body: >
     The first Deep Learning IndabaX in Rwanda, held in Kigali.
+  role_fr: "Co-organisateur"
+  body_fr: >
+    Le premier Deep Learning IndabaX organisé au Rwanda, à Kigali.

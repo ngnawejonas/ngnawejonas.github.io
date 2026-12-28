@@ -1,0 +1,13 @@
+{%- comment -%}
+  Sets the language of the page being built. Pages in _pages/fr/ have `lang: fr`.
+    lang — "en" or "fr"
+    t    — interface strings from _data/i18n.yml
+    ui   — theme strings from _data/ui-text.yml
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- if lang == "en" -%}
+  {%- assign ui = site.data.ui-text[site.locale] -%}
+{%- else -%}
+  {%- assign ui = site.data.ui-text[t.locale] -%}
+{%- endif -%}

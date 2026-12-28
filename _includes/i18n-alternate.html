@@ -1,0 +1,37 @@
+{%- comment -%}
+  Finds this page in the other language. A French page lives at "/fr" + the
+  English URL, e.g. /publications/ and /fr/publications/.
+    alt_lang    — the other language
+    alt_url     — its version of this page, or the closest French/English
+                  section page when there is none (e.g. a publication page)
+    alt_exists  — true when alt_url is a true translation of this page
+    en_url      — the English URL of this page, when one exists
+{%- endcomment -%}
+{%- include i18n -%}
+{%- if lang == "fr" -%}
+  {%- assign alt_lang = "en" -%}
+  {%- assign alt_url = page.url | remove_first: "/fr" -%}
+{%- else -%}
+  {%- assign alt_lang = "fr" -%}
+  {%- assign alt_url = page.url | prepend: "/fr" -%}
+{%- endif -%}
+{%- assign alt_page = site.pages | where: "url", alt_url | first -%}
+{%- if alt_page -%}
+  {%- assign alt_exists = true -%}
+{%- else -%}
+  {%- assign alt_exists = false -%}
+  {%- assign alt_url = site.data.i18n[alt_lang].home_url -%}
+  {%- if page.collection -%}
+    {%- assign section_url = "/" | append: page.collection | append: "/" -%}
+    {%- if alt_lang == "fr" -%}{%- assign section_url = section_url | prepend: "/fr" -%}{%- endif -%}
+    {%- assign section_page = site.pages | where: "url", section_url | first -%}
+    {%- if section_page -%}{%- assign alt_url = section_url -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if lang == "en" -%}
+  {%- assign en_url = page.url -%}
+{%- elsif alt_exists -%}
+  {%- assign en_url = alt_url -%}
+{%- else -%}
+  {%- assign en_url = nil -%}
+{%- endif -%}

@@ -7,9 +7,11 @@ header:
   teaser: publications/mind-the-spike-thumb.png
 permalink: /publication/2026-09-26-mind-the-spike
 excerpt: 'Across 25 large vision–language models, we trace how massive activations form in visual tokens: a trigger direction and a simple rule locate the tokens likely to spike. Common corruptions and small adversarial perturbations can create, relocate or remove these spikes, and a preventive intervention suppresses them while leaving other image tokens nearly unchanged.'
+excerpt_fr: "Sur 25 grands modèles vision–langage, nous retraçons la formation des activations massives dans les tokens visuels : une direction déclencheuse et une règle simple suffisent à localiser les tokens susceptibles de produire un pic. Des corruptions courantes et de petites perturbations adversariales peuvent créer, déplacer ou supprimer ces pics ; une intervention préventive les élimine tout en laissant les autres tokens de l’image presque inchangés."
 selected: 1
 short_title: "Mind the Spike"
 tagline: "Identifying the mechanisms behind visual massive activations in vision–language models, their brittleness, and how to suppress them."
+tagline_fr: "Comprendre les mécanismes des activations massives visuelles dans les modèles vision–langage, leur fragilité et la manière de les supprimer."
 date: 2026-09-26
 venue: 'ICLR 2027'
 paperurl: 'https://openreview.net/forum?id=TPbu1cHiCa'

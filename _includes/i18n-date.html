@@ -1,0 +1,13 @@
+{%- comment -%}
+  Prints a date as "December 22, 2022" or "22 décembre 2022".
+  Usage: {% include i18n-date.html date=post.date %}
+{%- endcomment -%}
+{%- include i18n -%}
+{%- if lang == "fr" -%}
+  {%- assign i18n_day = include.date | date: "%-d" -%}
+  {%- if i18n_day == "1" -%}{%- assign i18n_day = "1er" -%}{%- endif -%}
+  {%- assign i18n_month = include.date | date: "%-m" | minus: 1 -%}
+  {{- i18n_day }} {{ t.months[i18n_month] }} {{ include.date | date: "%Y" -}}
+{%- else -%}
+  {{- include.date | date: "%B %d, %Y" -}}
+{%- endif -%}

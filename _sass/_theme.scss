@@ -404,6 +404,42 @@ html[data-theme="dark"] .skip-link {
   font-size: 0.95rem;
 }
 
+/* Language switch (EN / FR), sits beside the theme toggle in the masthead. */
+.masthead__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: var(--theme-shadow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lang-switch:hover,
+.lang-switch:focus {
+  color: var(--theme-link-hover);
+  border-color: var(--theme-accent);
+  background: var(--theme-surface-alt);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
 ::selection {
   color: var(--theme-surface);
   background: var(--theme-accent);

@@ -5,9 +5,11 @@ collection: publications
 category: conferences
 permalink: /publication/2024-11-01-margin-consistency
 excerpt: 'In margin-consistent robust classifiers, the cheap logit margin preserves the ordering of the intractable input-space margin. Non-robust samples can then be detected without running an adversarial attack on each input, and robust accuracy on a large test set can be estimated from input margins computed on a small subset.'
+excerpt_fr: "Lorsqu’un classifieur robuste est cohérent en marge, la marge des logits, peu coûteuse à calculer, préserve l’ordre des marges dans l’espace d’entrée, qui sont, elles, très difficiles à calculer. On peut alors repérer les exemples non robustes sans lancer d’attaque adversariale sur chaque entrée, et estimer la précision robuste sur un grand jeu de test à partir de marges calculées sur un petit sous-ensemble."
 selected: 3
 short_title: "Margin Consistency"
 tagline: "Detecting brittle predictions in robust classifiers using logit margins, without running adversarial attacks."
+tagline_fr: "Repérer les décisions fragiles des classifieurs robustes grâce à la marge des logits, sans lancer d’attaque adversariale."
 header:
   teaser: publications/margin-consistency-thumb.png
 date: 2024-11-01

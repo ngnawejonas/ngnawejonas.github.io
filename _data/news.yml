@@ -7,6 +7,8 @@
 #   alt   — description of the image for screen readers
 #   url   — optional, makes the image click through
 #   highlight — true to feature the entry, with its picture, under Highlights on the home page
+#   body_fr, alt_fr — French versions for /fr/ (optional; English is used when
+#             left out; month names in dates are translated automatically)
 #
 # The home page shows the highlighted entries and the first four entries; /news/ shows all of them.
 
@@ -15,6 +17,11 @@
     Our work [Mind the Spike](/publication/2026-09-26-mind-the-spike), on visual massive activations in large
     vision–language models, is accepted at ICLR 2027! See the [OpenReview paper](https://openreview.net/forum?id=TPbu1cHiCa)
     and [project page](/mind-the-spike/).
+  body_fr: >
+    Notre article [Mind the Spike](/publication/2026-09-26-mind-the-spike), consacré aux activations
+    massives visuelles dans les grands modèles vision–langage, a été accepté à ICLR 2027 ! Retrouvez
+    l’[article sur OpenReview](https://openreview.net/forum?id=TPbu1cHiCa) et la
+    [page du projet](/mind-the-spike/).
 
 - date: "Dec 2026"
   body: |
@@ -23,35 +30,61 @@
     - [RobustGenBench](/publication/2026-robustgenbench), Evaluations and Datasets Track
     - [Margin-based Progress Measures for Grokking](/publication/2026-12-13-margin-grokking-workshop), at the
       [Neural Network Artifacts as a New Data Modality](https://neurips.cc/virtual/2026/workshop/137631) workshop
+  body_fr: |
+    J’ai présenté deux articles à NeurIPS 2026 :
+
+    - [RobustGenBench](/publication/2026-robustgenbench), dans la piste Evaluations and Datasets
+    - [Margin-based Progress Measures for Grokking](/publication/2026-12-13-margin-grokking-workshop), à l’atelier
+      [Neural Network Artifacts as a New Data Modality](https://neurips.cc/virtual/2026/workshop/137631)
 
 - date: "Nov 2026"
   body: >
     Joined [Inria](https://www.inria.fr/en) (Nice / Sophia Antipolis) as a visiting researcher, working on
     reliable and efficient large vision–language models.
+  body_fr: >
+    J’ai rejoint [Inria](https://www.inria.fr/fr) (Nice / Sophia Antipolis) en tant que chercheur invité,
+    pour travailler sur la fiabilité et l’efficacité des grands modèles vision–langage.
 
 - date: "Sep 2026"
   body: >
     New preprint: [Mind the Spike](/publication/2026-09-26-mind-the-spike), on the mechanisms and
     brittleness of visual massive activations in large vision–language models —
     [project page](/mind-the-spike/), [arXiv](https://arxiv.org/abs/2609.32808).
+  body_fr: >
+    Nouvelle prépublication : [Mind the Spike](/publication/2026-09-26-mind-the-spike), sur les
+    mécanismes et la fragilité des activations massives visuelles dans les grands modèles
+    vision–langage — [page du projet](/mind-the-spike/), [arXiv](https://arxiv.org/abs/2609.32808).
 
 - date: "Aug 2026"
   body: >
     Completed a Machine Learning Associate term at the [Vector Institute](https://vectorinstitute.ai/)
     in Toronto, optimizing LLM inference serving.
+  body_fr: >
+    J’ai terminé mon contrat de Machine Learning Associate au [Vector Institute](https://vectorinstitute.ai/),
+    à Toronto, où j’ai optimisé l’inférence des LLM en production.
 
 - date: "Jun 2026"
   body: >
     New preprint: [A Stochastic–Geometric Theory of Scaling Laws in Grokking](https://arxiv.org/abs/2606.30388).
+  body_fr: >
+    Nouvelle prépublication : [A Stochastic–Geometric Theory of Scaling Laws in Grokking](https://arxiv.org/abs/2606.30388).
 
 - date: "Jan 2026"
   body: >
     Our work [Robust Fine-Tuning with Epsilon-Scheduling](https://openreview.net/forum?id=aIBFTh2ThF)
     is accepted at ICLR 2026!
+  body_fr: >
+    Notre article [Robust Fine-Tuning with Epsilon-Scheduling](https://openreview.net/forum?id=aIBFTh2ThF)
+    a été accepté à ICLR 2026 !
 
 - date: "Dec 2025"
   body: |
     Presented two papers at the [Reliable ML workshop at NeurIPS 2025](https://reliablemlworkshop.github.io/):
+
+    - [Robust Fine-Tuning from Non-Robust Pretrained Models: Mitigating Suboptimal Transfer With Adversarial Scheduling](https://arxiv.org/abs/2509.23325)
+    - [A Guide to Robust Generalization: The Impact of Architecture, Pre-training, and Optimization Strategy](https://arxiv.org/abs/2508.14079)
+  body_fr: |
+    J’ai présenté deux articles à l’[atelier Reliable ML de NeurIPS 2025](https://reliablemlworkshop.github.io/) :
 
     - [Robust Fine-Tuning from Non-Robust Pretrained Models: Mitigating Suboptimal Transfer With Adversarial Scheduling](https://arxiv.org/abs/2509.23325)
     - [A Guide to Robust Generalization: The Impact of Architecture, Pre-training, and Optimization Strategy](https://arxiv.org/abs/2508.14079)
@@ -62,13 +95,21 @@
     Joined Stanford University for Fall 2025 – Winter 2026 as a
     [Visiting Student Researcher](https://stairlab.stanford.edu/members/jonas_ngnawe.html)
     at the STAIR Lab led by [Prof. Sanmi Koyejo](https://cs.stanford.edu/~sanmi/).
+  body_fr: >
+    J’ai rejoint l’Université Stanford comme
+    [doctorant visiteur](https://stairlab.stanford.edu/members/jonas_ngnawe.html) (Visiting Student Researcher)
+    pour les trimestres d’automne 2025 et d’hiver 2026, au sein du STAIR Lab dirigé par
+    [Sanmi Koyejo](https://cs.stanford.edu/~sanmi/).
   images:
     - image: news/stanford-2025.jpg
       alt: "Jonas Ngnawé on the Stanford campus, with the Main Quad and Hoover Tower in the background."
+      alt_fr: "Jonas Ngnawé sur le campus de Stanford, devant le Main Quad et la Hoover Tower."
     - image: news/stanford-quad.jpg
       alt: "Jonas Ngnawé wearing a Stanford sweatshirt beneath the Main Quad arches."
+      alt_fr: "Jonas Ngnawé, en sweat Stanford, sous les arcades du Main Quad."
     - image: news/stanford-computer-science.jpg
       alt: "Entrance to Stanford's William Gates Computer Science building."
+      alt_fr: "L’entrée du bâtiment William Gates Computer Science, à Stanford."
   url: "https://stairlab.stanford.edu/members/jonas_ngnawe.html"
 
 - date: "Dec 2024"
@@ -76,8 +117,12 @@
   body: >
     Panelist for the [8th Annual Black in AI Workshop at NeurIPS](https://www.linkedin.com/posts/blackinai_rsvp-for-the-8th-annual-black-in-ai-workshop-activity-7264699464093696000-UUfg?utm_source=share&utm_medium=member_desktop)
     around the theme “AI Regulation & Fairness in the Generative AI Era.”
+  body_fr: >
+    J’ai été panéliste lors de la [8e édition du Black in AI Workshop à NeurIPS](https://www.linkedin.com/posts/blackinai_rsvp-for-the-8th-annual-black-in-ai-workshop-activity-7264699464093696000-UUfg?utm_source=share&utm_medium=member_desktop),
+    sur le thème « AI Regulation & Fairness in the Generative AI Era ».
   image: news/black-in-ai-neurips-2024.jpg
   alt: "Programme card for the 8th Annual Black in AI Workshop at NeurIPS 2024, listing Jonas Ngnawé among the guest panelists."
+  alt_fr: "Programme du 8e Black in AI Workshop à NeurIPS 2024, où Jonas Ngnawé figure parmi les panélistes invités."
   url: "https://www.linkedin.com/posts/blackinai_rsvp-for-the-8th-annual-black-in-ai-workshop-activity-7264699464093696000-UUfg?utm_source=share&utm_medium=member_desktop"
 
 - date: "Dec 2024"
@@ -86,8 +131,12 @@
     Winner of the Neptune.ai NeurIPS 2024 Paper Communication Challenge, explaining
     *Margin Consistency* at three levels — from 1st grader to researcher:
     [video](https://youtu.be/bZ-m1lOOS70).
+  body_fr: >
+    J’ai remporté le Neptune.ai NeurIPS 2024 Paper Communication Challenge en expliquant
+    *Margin Consistency* à trois niveaux, de l’écolier au chercheur ([vidéo](https://youtu.be/bZ-m1lOOS70)).
   image: news/neptune-challenge-2024.jpg
   alt: "Video thumbnail: the Margin Consistency paper explained at three levels of expertise."
+  alt_fr: "Miniature de la vidéo : l’article Margin Consistency expliqué à trois niveaux d’expertise."
   url: "https://youtu.be/bZ-m1lOOS70"
 
 - date: "Nov 2024"
@@ -95,28 +144,43 @@
   body: >
     Won a [best poster award](https://www.linkedin.com/posts/iid-ulaval_f%C3%A9licitations-aux-gagnantes-et-gagnants-du-activity-7261740406772568064-l7nk?utm_source=share&utm_medium=member_desktop)
     at the ["1ère Journée scientifique de l'IID"](https://web.iid.ulaval.ca/post/retour-sur-la-premi%C3%A8re-journ%C3%A9e-scientifique-de-l-institut-intelligence-et-donn%C3%A9es)!
+  body_fr: >
+    J’ai reçu un [prix du meilleur poster](https://www.linkedin.com/posts/iid-ulaval_f%C3%A9licitations-aux-gagnantes-et-gagnants-du-activity-7261740406772568064-l7nk?utm_source=share&utm_medium=member_desktop)
+    lors de la [première Journée scientifique de l’IID](https://web.iid.ulaval.ca/post/retour-sur-la-premi%C3%A8re-journ%C3%A9e-scientifique-de-l-institut-intelligence-et-donn%C3%A9es) !
   image: news/iid-best-poster-2024.jpg
   alt: "The best poster award winners on stage at the first IID scientific day, each holding a certificate."
+  alt_fr: "Les lauréates et lauréats du prix du meilleur poster sur scène, lors de la première Journée scientifique de l’IID, certificat en main."
   url: "https://web.iid.ulaval.ca/post/retour-sur-la-premi%C3%A8re-journ%C3%A9e-scientifique-de-l-institut-intelligence-et-donn%C3%A9es"
 
 - date: "Sep 2024"
   body: >
     Our paper on ["Margin Consistency"](https://arxiv.org/abs/2406.18451) is accepted at
     NeurIPS 2024! ([Twitter thread](https://x.com/JNgnawe/status/1839315991018483971))
+  body_fr: >
+    Notre article sur [Margin Consistency](https://arxiv.org/abs/2406.18451) a été accepté à
+    NeurIPS 2024 ! ([fil Twitter](https://x.com/JNgnawe/status/1839315991018483971))
 
 - body: >
     Featured as AIMS Alumni of the Week —
     [read the piece](https://medium.com/aims-community/alumoftheweek-jonas-ngnaw%C3%A9-aims-cameroon-17-ammi-19-120e01c686da).
+  body_fr: >
+    J’ai été mis à l’honneur dans la série « Alumni of the Week » d’AIMS —
+    [lire le portrait](https://medium.com/aims-community/alumoftheweek-jonas-ngnaw%C3%A9-aims-cameroon-17-ammi-19-120e01c686da).
   image: news/aims-alum-of-the-week.jpg
   alt: "AIMS Alum of the Week card featuring Jonas Ngnawé and a quote about joining the Google AI residency in Accra."
+  alt_fr: "Visuel « Alum of the Week » d’AIMS consacré à Jonas Ngnawé, avec une citation sur son arrivée à la Google AI Residency, à Accra."
   url: "https://medium.com/aims-community/alumoftheweek-jonas-ngnaw%C3%A9-aims-cameroon-17-ammi-19-120e01c686da"
 
 - date: "2020"
   body: >
     Acknowledged for my contribution to the book "Mathematics for Machine Learning" by
     Prof. Marc Deisenroth — [book website](https://mml-book.github.io/).
+  body_fr: >
+    Je figure dans les remerciements du livre « Mathematics for Machine Learning » de
+    Marc Deisenroth, pour ma contribution à l’ouvrage — [site du livre](https://mml-book.github.io/).
   image: news/mml-book.jpg
   alt: "Cover of the book Mathematics for Machine Learning."
+  alt_fr: "Couverture du livre Mathematics for Machine Learning."
   url: "https://mml-book.github.io/"
 
 - date: "2018"
@@ -125,6 +189,12 @@
     [article](https://www.jeuneafrique.com/emploi-formation/655910/rwanda-les-premiers-jours-de-cours-des-etudiants-daims-kigali/)
     in the magazine Jeune Afrique about the launch of the Machine Intelligence Master's
     program (AMMI 2018) in Rwanda.
+  body_fr: >
+    [Vidéo](https://youtu.be/5Ssn-KYvdy0?si=6YJePlZg3ykAm2Cg) « AMMI Pioneers » et
+    [article](https://www.jeuneafrique.com/emploi-formation/655910/rwanda-les-premiers-jours-de-cours-des-etudiants-daims-kigali/)
+    du magazine Jeune Afrique sur le lancement du master AMMI (African Master’s in Machine Intelligence)
+    au Rwanda.
   image: news/ammi-pioneers.jpg
   alt: "Still from the AMMI Pioneers video, filmed in a classroom in Kigali."
+  alt_fr: "Image tirée de la vidéo AMMI Pioneers, tournée dans une salle de classe à Kigali."
   url: "https://youtu.be/5Ssn-KYvdy0?si=6YJePlZg3ykAm2Cg"
